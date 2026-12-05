@@ -32,7 +32,46 @@ def fetch(provider, company):
     return [normalize(provider,company,j) for j in rows if j.get('isListed',True)]
 
 INDIA = re.compile(r'\b(india|bengaluru|bangalore|hyderabad|chennai|pune|mumbai|delhi|noida|gurgaon|gurugram|kolkata|kochi|ahmedabad|visakhapatnam|trivandrum|thiruvananthapuram|coimbatore|jaipur|indore|bhubaneswar|mysuru|mysore|chandigarh|lucknow|nagpur|vadodara|surat)\b',re.I)
-TECH = re.compile(r'\b(software|developer|development engineer|backend|back.end|frontend|front.end|full.stack|sde|programmer|machine learning|ml engineer|ai engineer|ai researcher|data engineer|data scientist|data analyst|devops|site reliability|sre|platform engineer|cloud engineer|security engineer|cybersecurity|qa engineer|quality assurance|test engineer|automation engineer|mobile engineer|ios engineer|android engineer|solutions architect|software architect|technical architect|engineering manager|engineering lead|technical lead|systems engineer|it engineer|it support|product engineer|research engineer|web engineer)\b',re.I)
+# Common software-development roles; not unrelated IT, management or analyst roles.
+TECH = re.compile(
+    r'\b(?:software (?:development )?engineer|software developer|'
+    r'software engineering intern|sde(?:\s*[1-3i]+)?|'
+    r'java (?:developer|engineer|intern)|python (?:developer|engineer|intern)|'
+    r'backend|back.end|frontend|front.end|full.stack|full stack|'
+    r'web developer|web engineer|application developer|'
+    r'ai engineer|ai developer|ai intern|generative ai|genai|agentic ai|'
+    r'machine learning|ml engineer|mlops|'
+    r'data engineer|data scientist|'
+    r'devops engineer|cloud engineer|site reliability engineer|sre|'
+    r'qa engineer|quality assurance engineer|test engineer|'
+    r'automation tester|automation engineer|'
+    r'android developer|ios developer|mobile developer|'
+    r'react developer|angular developer|node\.?js developer|'
+    r'product engineer|platform engineer|'
+    r'graduate engineer trainee)\b', re.I
+)
+MAX_YEARS = CONFIG.get('max_experience_years', 6)
+
+def minimum_experience(title, description):
+    """Best-effort extraction of minimum required years; None means unknown."""
+    text = title + ' ' + description
+    ranges = re.findall(
+        r'(?<!\d)(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)\b',
+        text, re.I
+    )
+    if ranges:
+        return min(int(low) for low, _ in ranges)
+    plus = re.findall(r'(?<!\d)(\d{1,2})\s*\+\s*(?:years?|yrs?)\b', text, re.I)
+    if plus:
+        return min(map(int, plus))
+    direct = re.findall(
+        r'(?<!\d)(\d{1,2})\s*(?:years?|yrs?)\s+(?:of\s+)?'
+        r'(?:(?:relevant|professional|work|industry)\s+)?experience\b',
+        text, re.I
+    )
+    if direct:
+        return min(map(int, direct))
+    return None
 
 def experience(title, description):
     text = title + ' ' + description
@@ -48,6 +87,8 @@ def experience(title, description):
 
 def select_job(job):
     if not INDIA.search(job['location']) or not TECH.search(job['title']): return None
+    minimum = minimum_experience(job['title'], job['description'])
+    if minimum is not None and minimum > MAX_YEARS: return None
     text = job['description'] + ' ' + job['title']
     skills = [s for s in CONFIG.get('skills',[]) if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)',text,re.I)]
     match = re.search(r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?(?:LPA|lakhs?\s+per\s+annum)\b',job['description'],re.I)
