@@ -1,5 +1,6 @@
 import argparse, hashlib, html, json, os, re, time
 from pathlib import Path
+from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 
@@ -123,6 +124,21 @@ def send(text, buttons=None):
 def save(state):
     tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(state,indent=2)); tmp.replace(STATE)
 
+def export_instagram_jobs(jobs, path=ROOT/'data/instagram_jobs.json'):
+    """Publish only known fields from ATS results; never invent job details."""
+    prepared = []
+    for j in jobs[:CONFIG['max_alerts']]:
+        prepared.append({key: j[key] for key in (
+            'id', 'company', 'title', 'location', 'url', 'experience', 'salary', 'skills'
+        )})
+    payload = {'generated_at': datetime.now(timezone.utc).isoformat(),
+               'source': 'AI-Job-Hunter', 'jobs': prepared}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\\n', encoding='utf-8')
+    temp.replace(path)
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--dry-run',action='store_true')
@@ -143,6 +159,8 @@ def main():
             time.sleep(.5)
     if not successes: raise RuntimeError('All job boards failed')
     jobs=list(candidates.values())[:CONFIG['max_alerts']]
+    if not args.dry_run:
+        export_instagram_jobs(jobs)
     summary=f'Daily job hunt: {len(candidates)} unseen India tech jobs; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     if not args.dry_run: send(summary)
