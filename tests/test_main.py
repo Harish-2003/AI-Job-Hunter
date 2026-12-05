@@ -7,10 +7,33 @@ class Tests(unittest.TestCase):
         return dict(title='Software Engineer',location='Hyderabad, India',
                     description='Python FastAPI SQL. 10+ years experience. 4 LPA',
                     company='Example',url='https://example.com/apply',id='x') | kw
-    def test_senior(self):
-        j=select_job(self.job(title='Senior Software Engineer'))
+    def test_senior_above_6_excluded(self):
+        self.assertIsNone(select_job(self.job(title='Senior Software Engineer')))
+    def test_senior_within_6_included(self):
+        j=select_job(self.job(title='Senior Software Engineer',description='Python, 4-6 years experience'))
         self.assertIsNotNone(j)
-        self.assertIn('10+',j['experience'])
+        self.assertIn('4–6',j['experience'])
+    def test_seven_plus_excluded(self):
+        self.assertIsNone(select_job(self.job(title='Java Developer',description='7+ years experience')))
+    def test_six_plus_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Python Developer',description='6+ years experience')))
+    def test_unknown_years_retained(self):
+        self.assertIsNotNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
+    def test_common_roles(self):
+        for title in ('Python Developer', 'Java Developer', 'Backend Developer',
+                      'Frontend Developer', 'Full Stack Engineer', 'AI Engineer',
+                      'Software Engineer', 'QA Engineer', 'DevOps Engineer',
+                      'Data Engineer', 'Machine Learning Engineer'):
+            with self.subTest(title=title):
+                self.assertIsNotNone(select_job(self.job(title=title,description='0-2 years experience')))
+    def test_unrelated_roles_excluded(self):
+        for title in ('Engineering Manager', 'IT Support Technician', 'Sales Manager'):
+            with self.subTest(title=title):
+                self.assertIsNone(select_job(self.job(title=title,description='Python, 2 years experience')))
+    def test_max_daily_alerts(self):
+        from main import CONFIG
+        self.assertEqual(CONFIG['max_alerts'],30)
+        self.assertEqual(CONFIG['max_experience_years'],6)
     def test_intern(self):
         self.assertIsNotNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
     def test_salary_not_filtered(self):
