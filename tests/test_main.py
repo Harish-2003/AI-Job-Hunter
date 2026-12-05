@@ -17,8 +17,18 @@ class Tests(unittest.TestCase):
         self.assertIsNone(select_job(self.job(title='Java Developer',description='7+ years experience')))
     def test_six_plus_included(self):
         self.assertIsNotNone(select_job(self.job(title='Python Developer',description='6+ years experience')))
-    def test_unknown_years_retained(self):
-        self.assertIsNotNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
+    def test_unknown_years_excluded(self):
+        self.assertIsNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
+    def test_one_year_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Python Developer',description='1 year experience')))
+    def test_zero_years_excluded(self):
+        self.assertIsNone(select_job(self.job(title='Java Developer',description='0 years experience')))
+    def test_zero_to_two_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Backend Developer',description='0-2 years experience')))
+    def test_zero_to_zero_excluded(self):
+        self.assertIsNone(select_job(self.job(title='Frontend Developer',description='0-0 years experience')))
+    def test_seven_to_ten_excluded(self):
+        self.assertIsNone(select_job(self.job(title='AI Engineer',description='7-10 years experience')))
     def test_common_roles(self):
         for title in ('Python Developer', 'Java Developer', 'Backend Developer',
                       'Frontend Developer', 'Full Stack Engineer', 'AI Engineer',
@@ -34,10 +44,11 @@ class Tests(unittest.TestCase):
         from main import CONFIG
         self.assertEqual(CONFIG['max_alerts'],30)
         self.assertEqual(CONFIG['max_experience_years'],6)
-    def test_intern(self):
-        self.assertIsNotNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
+        self.assertEqual(CONFIG['min_experience_years'],1)
+    def test_intern_without_years_excluded(self):
+        self.assertIsNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
     def test_salary_not_filtered(self):
-        self.assertIsNotNone(select_job(self.job(description='4 LPA')))
+        self.assertIsNotNone(select_job(self.job(description='2 years experience, 4 LPA')))
     def test_foreign(self):
         self.assertIsNone(select_job(self.job(location='London')))
     def test_non_tech(self):
