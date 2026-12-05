@@ -1,1 +1,95 @@
-{"offset":0,"jobs":{}}
+{
+  "offset": 57729686,
+  "jobs": {
+    "a24113e0ef107623": {
+      "title": "Software Engineer 3, AI Framework Integrations",
+      "company": "mongodb",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8127772",
+      "status": "notified"
+    },
+    "19e7fff2c803c3fb": {
+      "title": "Software Engineer 3 - Enterprise Architecture",
+      "company": "mongodb",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8221290",
+      "status": "notified"
+    },
+    "57ff4f8ac425215f": {
+      "title": "Software Engineer - Enterprise Apps",
+      "company": "rubrik",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589",
+      "status": "notified"
+    },
+    "99c039087467dd86": {
+      "title": "Software Engineer, Security Platform",
+      "company": "coinbase",
+      "url": "https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441",
+      "status": "notified"
+    },
+    "5366451cc4aefaee": {
+      "title": "Software Engineer (Infrastructure)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002",
+      "status": "notified"
+    },
+    "53c2a580735c90f4": {
+      "title": "Salesforce Developer III",
+      "company": "mongodb",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8122751",
+      "status": "notified"
+    },
+    "bc285d18a2f09eb2": {
+      "title": "Enterprise Applications Developer, Enterprise AI",
+      "company": "gitlab",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
+      "status": "notified"
+    },
+    "282b3ecad78a9066": {
+      "title": "Intermediate Backend Engineer , Security Factory",
+      "company": "gitlab",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8890971002",
+      "status": "notified"
+    },
+    "d6dd88c9d1da5597": {
+      "title": "Demo Engineering Developer",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8377182?gh_jid=8377182",
+      "status": "notified"
+    },
+    "7ae787ac85ddbf2a": {
+      "title": "Applied AI Engineer",
+      "company": "openai",
+      "url": "https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application",
+      "status": "notified"
+    },
+    "f3c87f570cd50d28": {
+      "title": "Software Engineer, Core Technology",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=7618977",
+      "status": "notified"
+    },
+    "5e30a6e5e6c5b597": {
+      "title": "Software Engineer ",
+      "company": "rubrik",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8349847?gh_jid=8349847",
+      "status": "notified"
+    },
+    "af55cf4298f8bef8": {
+      "title": "Software Engineer - IAM",
+      "company": "rubrik",
+      "url": "https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918",
+      "status": "notified"
+    },
+    "076cde141dbd6748": {
+      "title": "Software Engineer, Delivery : Release",
+      "company": "gitlab",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
+      "status": "notified"
+    },
+    "1014a9847583dbef": {
+      "title": "AI Tool Admin",
+      "company": "elastic",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8314336&gh_jid=8314336",
+      "status": "notified"
+    }
+  }
+}
