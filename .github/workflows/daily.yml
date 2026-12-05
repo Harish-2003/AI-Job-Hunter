@@ -1,0 +1,41 @@
+name: AI Job Hunter
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+    inputs:
+      approvals_only:
+        description: Process Telegram approvals only
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: job-hunter
+  cancel-in-progress: false
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - name: Run hunter
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          APPROVALS_ONLY: ${{ inputs.approvals_only }}
+        run: |
+          if [ "$APPROVALS_ONLY" = true ]; then python main.py --approvals-only; else python main.py; fi
+      - name: Persist state
+        if: always()
+        run: |
+          git config user.name 'Job Hunter Bot'
+          git config user.email 'job-hunter@users.noreply.github.com'
+          git add data/state.json
+          if ! git diff --cached --quiet; then git commit -m 'Update job history'; git push; fi
