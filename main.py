@@ -50,28 +50,29 @@ TECH = re.compile(
     r'product engineer|platform engineer|'
     r'graduate engineer trainee)\b', re.I
 )
+MIN_YEARS = CONFIG.get('min_experience_years', 1)
 MAX_YEARS = CONFIG.get('max_experience_years', 6)
 
-def minimum_experience(title, description):
-    """Best-effort extraction of minimum required years; None means unknown."""
+def experience_bounds(title, description):
+    """Extract a rough required experience interval; None if not specified."""
     text = title + ' ' + description
     ranges = re.findall(
-        r'(?<!\d)(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)\b',
-        text, re.I
+        r'(?<!\\d)(\\d{1,2})\\s*(?:-|–|to)\\s*(\\d{1,2})\\s*(?:years?|yrs?)\\b', text, re.I
     )
     if ranges:
-        return min(int(low) for low, _ in ranges)
-    plus = re.findall(r'(?<!\d)(\d{1,2})\s*\+\s*(?:years?|yrs?)\b', text, re.I)
+        low, high = min(((int(a), int(b)) for a, b in ranges), key=lambda pair: pair[0])
+        return low, high
+    plus = re.findall(r'(?<!\\d)(\\d{1,2})\\s*\\+\\s*(?:years?|yrs?)\\b', text, re.I)
     if plus:
-        return min(map(int, plus))
+        return min(map(int, plus)), None
     direct = re.findall(
-        r'(?<!\d)(\d{1,2})\s*(?:years?|yrs?)\s+(?:of\s+)?'
-        r'(?:(?:relevant|professional|work|industry)\s+)?experience\b',
-        text, re.I
+        r'(?<!\\d)(\\d{1,2})\\s*(?:years?|yrs?)\\s+(?:of\\s+)?'
+        r'(?:(?:relevant|professional|work|industry)\\s+)?experience\\b', text, re.I
     )
     if direct:
-        return min(map(int, direct))
+        return min(map(int, direct)), None
     return None
+
 
 def experience(title, description):
     text = title + ' ' + description
@@ -87,8 +88,12 @@ def experience(title, description):
 
 def select_job(job):
     if not INDIA.search(job['location']) or not TECH.search(job['title']): return None
-    minimum = minimum_experience(job['title'], job['description'])
-    if minimum is not None and minimum > MAX_YEARS: return None
+    bounds = experience_bounds(job['title'], job['description'])
+    if bounds is None: return None
+    minimum, maximum = bounds
+    if minimum > MAX_YEARS or (maximum is not None and maximum < MIN_YEARS): return None
+    # '0 years experience' alone is fresher-only and outside this range.
+    if minimum < MIN_YEARS and maximum is None: return None
     text = job['description'] + ' ' + job['title']
     skills = [s for s in CONFIG.get('skills',[]) if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)',text,re.I)]
     match = re.search(r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?(?:LPA|lakhs?\s+per\s+annum)\b',job['description'],re.I)
