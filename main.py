@@ -57,17 +57,17 @@ def experience_bounds(title, description):
     """Extract a rough required experience interval; None if not specified."""
     text = title + ' ' + description
     ranges = re.findall(
-        r'(?<!\\d)(\\d{1,2})\\s*(?:-|–|to)\\s*(\\d{1,2})\\s*(?:years?|yrs?)\\b', text, re.I
+        r'(?<!\d)(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)\b', text, re.I
     )
     if ranges:
         low, high = min(((int(a), int(b)) for a, b in ranges), key=lambda pair: pair[0])
         return low, high
-    plus = re.findall(r'(?<!\\d)(\\d{1,2})\\s*\\+\\s*(?:years?|yrs?)\\b', text, re.I)
+    plus = re.findall(r'(?<!\d)(\d{1,2})\s*\+\s*(?:years?|yrs?)\b', text, re.I)
     if plus:
         return min(map(int, plus)), None
     direct = re.findall(
-        r'(?<!\\d)(\\d{1,2})\\s*(?:years?|yrs?)\\s+(?:of\\s+)?'
-        r'(?:(?:relevant|professional|work|industry)\\s+)?experience\\b', text, re.I
+        r'(?<!\d)(\d{1,2})\s*(?:years?|yrs?)\s+(?:of\s+)?'
+        r'(?:(?:relevant|professional|work|industry)\s+)?experience\b', text, re.I
     )
     if direct:
         return min(map(int, direct)), None
