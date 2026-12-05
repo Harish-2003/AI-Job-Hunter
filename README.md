@@ -1,6 +1,6 @@
 # AI Job Hunter — Telegram Group Edition
 
-Free daily notifications for **software and IT jobs in India** at **07:00 IST**. All experience levels (interns, freshers, junior, senior, staff and managers) are eligible. No salary minimum, no candidate match score, and **only one Telegram button: View Job**.
+Free daily notifications for **popular software development and AI jobs in India** at **07:00 IST**. Posts mentioning a minimum requirement of **0–6 years of experience** qualify. Job descriptions with no recognizable experience requirement remain eligible for manual review. No salary minimum or candidate match score; **only one Telegram button: View Job**. Up to **30 jobs per day**.
 
 ## Setup
 
@@ -19,7 +19,7 @@ No external Python dependencies or Groq API key are needed.
 
 The script retrieves public listings from configured Greenhouse, Lever and Ashby ATS boards. The starter board identifiers are not individually live-verified. Failed boards are logged. This is not an all-platform search or LinkedIn scraper.
 
-It includes technology-related titles with locations mentioning India or a recognized Indian city. It does **not** exclude roles for experience, seniority, internships or salary. It displays years of experience when found in job text, otherwise Not specified (or an indicative entry-level label). Skills are keywords **mentioned** in descriptions, not guaranteed mandatory requirements. Salary is shown only if an LPA figure can be recognized. Verify everything on the actual job listing.
+It includes familiar development and AI titles (software engineer, SDE, Java, Python, backend, frontend, full stack, AI/ML, QA, DevOps, data engineering and similar roles) with locations mentioning India or a recognized Indian city. Unrelated roles, such as sales, management and IT support, are excluded. Experience parsing looks for numeric minimums like 2-4 years, 6+ years or 5 years of experience; postings clearly stating minimum experience above 6 are excluded, while ambiguous or unspecified experience stays eligible. Ranges extending above 6 are retained if their stated minimum is 6 or less. Titles containing 'Senior' are not rejected automatically. It displays years of experience when found in job text, otherwise Not specified (or an indicative entry-level label). Skills are keywords **mentioned** in descriptions, not guaranteed mandatory requirements. Salary is shown only if an LPA figure can be recognized. Verify everything on the actual job listing.
 
 The system sends a daily summary and up to max_alerts unseen jobs. Existing job history remains in data/state.json and prevents repeat notifications after the upgrade. Old Telegram messages retain their old buttons, but newly sent job messages have View Job only. Group notifications cannot auto-apply.
 
