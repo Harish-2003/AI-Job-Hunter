@@ -3,16 +3,14 @@ on:
   schedule:
     - cron: '30 1 * * *'
   workflow_dispatch:
-    inputs:
-      approvals_only:
-        description: Process Telegram approvals only
-        type: boolean
-        default: false
+
 permissions:
   contents: write
+
 concurrency:
   group: job-hunter
   cancel-in-progress: false
+
 jobs:
   hunt:
     runs-on: ubuntu-latest
@@ -22,16 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
       - name: Run hunter
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          APPROVALS_ONLY: ${{ inputs.approvals_only }}
-        run: |
-          if [ "$APPROVALS_ONLY" = true ]; then python main.py --approvals-only; else python main.py; fi
+        run: python main.py
       - name: Persist state
         if: always()
         run: |
