@@ -28,7 +28,7 @@ class Tests(unittest.TestCase):
     def test_no_scores(self):
         self.assertNotIn('score',format_job(select_job(self.job())))
     def test_view_only(self):
-        with patch('main.telegram') as api:
+        with patch.dict('os.environ', {'TELEGRAM_CHAT_ID': '12345'}), patch('main.telegram') as api:
             send('test',[[{'text':'View Job','url':'https://example.com'}]])
             self.assertEqual(api.call_args.args[1]['reply_markup']['inline_keyboard'],[[{'text':'View Job','url':'https://example.com'}]])
     def test_greenhouse(self):
