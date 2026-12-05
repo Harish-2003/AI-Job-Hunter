@@ -83,5 +83,6 @@
       "remote"
     ]
   },
-  "max_experience_years": 6
+  "max_experience_years": 6,
+  "min_experience_years": 1
 }
