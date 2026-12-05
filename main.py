@@ -144,15 +144,18 @@ def main():
     p.add_argument('--dry-run',action='store_true')
     args=p.parse_args()
     state=json.loads(STATE.read_text())
-    candidates={}; failures=0; successes=0
+    candidates={}; active_jobs={}; failures=0; successes=0
     for provider, companies in CONFIG['boards'].items():
         for company in companies:
             try:
                 rows=fetch(provider,company)
                 print(f'{provider}/{company}: fetched {len(rows)} postings')
                 for job in rows:
-                    if job['id'] not in state['jobs'] and (selected:=select_job(job)):
-                        candidates[job['id']]=selected
+                    selected = select_job(job)
+                    if selected:
+                        active_jobs[job['id']] = selected
+                        if job['id'] not in state['jobs']:
+                            candidates[job['id']] = selected
                 successes+=1
             except Exception as e:
                 failures+=1; print('FAILED',provider,company,type(e).__name__,str(e))
@@ -160,7 +163,7 @@ def main():
     if not successes: raise RuntimeError('All job boards failed')
     jobs=list(candidates.values())[:CONFIG['max_alerts']]
     if not args.dry_run:
-        export_instagram_jobs(jobs)
+        export_instagram_jobs(list(active_jobs.values()))
     summary=f'Daily job hunt: {len(candidates)} unseen India tech jobs; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     if not args.dry_run: send(summary)

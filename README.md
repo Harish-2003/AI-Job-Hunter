@@ -30,3 +30,7 @@ API documentation:
 - https://github.com/lever/postings-api
 - https://developers.ashbyhq.com/docs/public-job-posting-api
 - https://core.telegram.org/bots/api
+
+## Instagram job data feed
+
+The daily workflow now also exports up to 30 currently-listed, filtered employer openings to `data/instagram_jobs.json`, including title, company, location, experience mentioned, skills mentioned and direct application URL. This is a separate public feed from the *unseen-only* Telegram alerts: Telegram still alerts only on new job IDs, while the Instagram feed reflects currently fetched listings. Invalid/unreachable boards are not silently replaced with invented jobs. The Instagram carousel agent filters already-published job IDs and uses the three next unposted roles. The feed is refreshed at approximately 07:00 IST and retains the timestamp of the actual collection run.
