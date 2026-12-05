@@ -90,6 +90,96 @@
       "company": "elastic",
       "url": "https://jobs.elastic.co/jobs?gh_jid=8314336&gh_jid=8314336",
       "status": "notified"
+    },
+    "4c8eeb32fc103e0d": {
+      "title": "Engineering Manager, Accounting Products",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8234252",
+      "status": "notified"
+    },
+    "cab38bab08b4f2ce": {
+      "title": "Engineering Manager, Core Infrastructure",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8386610",
+      "status": "notified"
+    },
+    "a70a07162619f6a2": {
+      "title": "Engineering Manager - Internal Systems Automations Platform",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8352150",
+      "status": "notified"
+    },
+    "e88e9805dad60305": {
+      "title": "Finance and Strategy Data Analyst",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8364868",
+      "status": "notified"
+    },
+    "58f3f59ca6fd2d17": {
+      "title": "Software Engineer, Financial Business Insights",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=7543868",
+      "status": "notified"
+    },
+    "6fdd57d7ccc2594a": {
+      "title": "Software Engineer, Payin",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8185012",
+      "status": "notified"
+    },
+    "114bebc41429560b": {
+      "title": "Software Engineer, Stripe Data Pipeline",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8209970",
+      "status": "notified"
+    },
+    "e3879b5af66199c6": {
+      "title": "Solutions Architect (India)",
+      "company": "stripe",
+      "url": "https://stripe.com/jobs/search?gh_jid=8042913",
+      "status": "notified"
+    },
+    "8830842cdd294f8f": {
+      "title": "Delivery Solutions Architect",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8735814002",
+      "status": "notified"
+    },
+    "9c04198263cb6d6b": {
+      "title": "Engineering Manager (Ingestion)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8357216002",
+      "status": "notified"
+    },
+    "1232fc33b8b97778": {
+      "title": "Senior Engineering Manager - Backend ",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002",
+      "status": "notified"
+    },
+    "fbecc9cfbd7fdcbe": {
+      "title": "Senior Software Engineer - Backend Infrastructure",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7647294002",
+      "status": "notified"
+    },
+    "16b535e5e9767268": {
+      "title": "Senior Solutions Architect",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002",
+      "status": "notified"
+    },
+    "19c8a823fb4ca699": {
+      "title": "Senior Solutions Architect (Lakebase)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8568023002",
+      "status": "notified"
+    },
+    "2a256b135941cb2d": {
+      "title": "Senior Staff Software Engineer - Backend",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002",
+      "status": "notified"
     }
   }
 }
