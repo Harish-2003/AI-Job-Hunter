@@ -5,10 +5,10 @@ from main import select_job, experience, normalize, format_job, send
 class Tests(unittest.TestCase):
     def job(self, **kw):
         return dict(title='Software Engineer',location='Hyderabad, India',
-                    description='Python FastAPI SQL. 10+ years experience. 4 LPA',
+                    description='Python FastAPI SQL. 2 years experience. 4 LPA',
                     company='Example',url='https://example.com/apply',id='x') | kw
     def test_senior_above_6_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Senior Software Engineer')))
+        self.assertIsNone(select_job(self.job(title='Senior Software Engineer', description='Python. 10+ years experience')))
     def test_senior_within_6_included(self):
         j=select_job(self.job(title='Senior Software Engineer',description='Python, 4-6 years experience'))
         self.assertIsNotNone(j)
