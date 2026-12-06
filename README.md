@@ -29,6 +29,10 @@ If your GitHub repository is public, its job history is visible in the repositor
 
 The public [Hyderabad Startups Map jobs board](https://hyderabadstartupsmap.lol/jobs) is registered as a weekly career-page source (Sunday UTC). The collector checks its `robots.txt`, the `/jobs` page and a bounded number of job URLs discoverable in permitted sitemaps. It publishes **only structured `JobPosting` records** with a job title, location, description and HTTPS destination that also pass the existing filters. The website may render jobs through JavaScript, and its public API and live DOM format were **not verified** during integration. In that case the current HTML collector will find zero jobs; this is a safe starting integration, **not confirmation that jobs are being scraped successfully**. Do not scrape protected APIs or bypass access controls. Confirm whether the site owner offers a supported public feed or documented API before extending the adapter.
 
+### Bangalore Startup Map
+
+The public [Bangalore Startup Map](https://www.bangalorestartupmap.com/) has a [hiring view](https://www.bangalorestartupmap.com/?hiring=1) and individual startup profiles listing open roles. It is registered as a weekly, robots-aware startup-directory source, alongside Hyderabad Startups Map. Initial seed pages include Sarvam AI, Toddle, Kirana Club, Teachmint, and Bosch Global Software Technologies. The scanner **only** emits jobs from valid JobPosting structured metadata if present; the site's actual HTML structure/API and robots access for automated clients are **not yet verified**. A startup profile or aggregate count alone is not a valid job alert. If the source returns zero, it needs an approved dedicated parser or documented feed. It does not extract all of the thousands of listings displayed on the map just by being registered.
+
 ### Adding more product or service companies
 
 1. Prefer a public ATS endpoint where available: add a verified board slug to the corresponding `boards` list in `config.json`.
