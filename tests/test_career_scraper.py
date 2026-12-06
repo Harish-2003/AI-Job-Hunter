@@ -32,7 +32,9 @@ class CareerPageTests(unittest.TestCase):
         structured = {"@type":"JobPosting", "title":"Engineer",
                       "description":"2 years experience", "jobLocationType":"TELECOMMUTE"}
         page = '<script type="application/ld+json">' + json.dumps(structured) + '</script>'
-        self.assertEqual(parse_jobpostings(page, "https://a.example/job/123", "A"), [])
+        parsed = parse_jobpostings(page, "https://a.example/job/123", "A")
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["location"], "")
 
     def test_disallowed_robots_skips_fetch(self):
         company = {"company":"Sample","homepage":"https://example.com",
