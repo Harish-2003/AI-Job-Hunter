@@ -63,7 +63,7 @@
     "AI Agents",
     "Agentic AI"
   ],
-  "max_alerts": 30,
+  "max_alerts": 50,
   "boards": {
     "greenhouse": [
       "stripe",
@@ -155,5 +155,5 @@
       ]
     }
   ],
-  "weekly_career_page_scan_day": "sunday"
+  "max_instagram_jobs": 30
 }
