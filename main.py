@@ -90,12 +90,30 @@ def experience(title, description):
     if re.search(r'\b(fresher|new grad|graduate engineer|entry.level)\b',title,re.I): return 'Fresher / entry level (verify)'
     return 'Not specified'
 
+def is_india_location(location):
+    """Require an explicit Indian country or recognized Indian city.
+
+    Remote/global/unspecified locations alone do not qualify. If the location
+    names a foreign country but not India explicitly, don't infer India from
+    a city name that could be shared with another country.
+    """
+    if not isinstance(location, str) or not location.strip():
+        return False
+    if re.search(r'\b(?:india|in-[a-z]{2})\b', location, re.I):
+        return True
+    if re.search(r'\b(?:united states|usa|u\.s\.a\.|united kingdom|uk|canada|australia|germany|france|singapore|uae|united arab emirates|netherlands)\b', location, re.I):
+        return False
+    return INDIA.search(location) is not None
+
+
 def select_job(job):
-    """Keep technology openings from configured sources regardless of location or years."""
+    """Keep only India-based technical openings, with no experience limit."""
     if not job.get('title') or not job.get('company'):
         return None
-    # Role eligibility only; experience and location no longer restrict results.
+    # Technical roles in India only; years of experience remain unrestricted.
     if not TECH.search(job['title']):
+        return None
+    if not is_india_location(job.get('location')):
         return None
     url = job.get('url', '')
     if urlparse(url).scheme != 'https' or not urlparse(url).hostname:
