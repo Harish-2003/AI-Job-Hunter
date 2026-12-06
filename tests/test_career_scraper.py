@@ -64,6 +64,17 @@ class CareerPageTests(unittest.TestCase):
                          ["https://hyderabadstartupsmap.lol/jobs"])
         self.assertEqual(sources[0]["kind"], "startup-directory")
 
+    def test_bangalore_startup_map_registered(self):
+        from main import CONFIG
+        sources = [source for source in CONFIG["career_pages"]
+                   if source["company"] == "Bangalore Startup Map"]
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["kind"], "startup-directory")
+        self.assertIn("https://www.bangalorestartupmap.com/?hiring=1",
+                      sources[0]["seeds"])
+        self.assertTrue(all(url.startswith("https://www.bangalorestartupmap.com/")
+                            for url in sources[0]["seeds"]))
+
     def test_no_untrusted_http_urls(self):
         data = {"@type":"JobPosting","title":"Engineer",
                 "description":"2 years experience",
