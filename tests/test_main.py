@@ -21,12 +21,12 @@ class Tests(unittest.TestCase):
         self.assertIsNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
     def test_one_year_included(self):
         self.assertIsNotNone(select_job(self.job(title='Python Developer',description='1 year experience')))
-    def test_zero_years_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Java Developer',description='0 years experience')))
+    def test_zero_years_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Java Developer',description='0 years experience')))
     def test_zero_to_two_included(self):
         self.assertIsNotNone(select_job(self.job(title='Backend Developer',description='0-2 years experience')))
-    def test_zero_to_zero_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Frontend Developer',description='0-0 years experience')))
+    def test_zero_to_zero_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Frontend Developer',description='0-0 years experience')))
     def test_seven_to_ten_excluded(self):
         self.assertIsNone(select_job(self.job(title='AI Engineer',description='7-10 years experience')))
     def test_common_roles(self):
@@ -45,7 +45,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(CONFIG['max_alerts'],50)
         self.assertEqual(CONFIG['max_instagram_jobs'],30)
         self.assertEqual(CONFIG['max_experience_years'],6)
-        self.assertEqual(CONFIG['min_experience_years'],1)
+        self.assertEqual(CONFIG['min_experience_years'],0)
     def test_intern_without_years_excluded(self):
         self.assertIsNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
     def test_salary_not_filtered(self):
@@ -143,6 +143,15 @@ class Tests(unittest.TestCase):
         chosen = unique_companies_ordered(jobs, limit=10, day='2026-12-06')
         self.assertEqual(len(chosen), 10)
         self.assertEqual(len({j['company'] for j in chosen}), 10)
+
+    def test_fresher_jobs_rank_after_one_year_jobs(self):
+        jobs = [
+            self.job(id='zero',company='Zero Ltd',description='0 years experience'),
+            self.job(id='two',company='Two Ltd',description='2 years experience'),
+            self.job(id='one',company='One Ltd',description='1 year experience'),
+        ]
+        selected = unique_companies_ordered(jobs, day='2026-12-06')
+        self.assertEqual([j['id'] for j in selected], ['two','one','zero'])
 
     def test_company_limit(self):
         jobs = [self.job(id=str(i),company=f'Company{i}',description='2 years experience') for i in range(40)]
