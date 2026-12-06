@@ -91,8 +91,11 @@ def experience(title, description):
     return 'Not specified'
 
 def select_job(job):
-    """Keep every real job from a configured source, regardless of role or location."""
+    """Keep technology openings from configured sources regardless of location or years."""
     if not job.get('title') or not job.get('company'):
+        return None
+    # Role eligibility only; experience and location no longer restrict results.
+    if not TECH.search(job['title']):
         return None
     url = job.get('url', '')
     if urlparse(url).scheme != 'https' or not urlparse(url).hostname:
