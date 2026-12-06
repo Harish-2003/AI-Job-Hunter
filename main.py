@@ -49,7 +49,9 @@ TECH = re.compile(
     r'android developer|ios developer|mobile developer|'
     r'react developer|angular developer|node\.?js developer|'
     r'product engineer|platform engineer|'
-    r'graduate engineer trainee)\b', re.I
+    r'graduate engineer trainee|ai agent(?:s| engineer| developer)?|'
+    r'autonomous ai|sap(?:\s+(?:abap|basis|fico|fi|co|mm|sd|hana|s/4hana|bw|bpc|consultant|developer|engineer|technical consultant|functional consultant))?|'
+    r'abap developer|abap consultant)\b', re.I
 )
 MIN_YEARS = CONFIG.get('min_experience_years', 1)
 MAX_YEARS = CONFIG.get('max_experience_years', 6)
