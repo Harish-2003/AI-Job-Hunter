@@ -91,7 +91,7 @@ def parse_jobpostings(page_html, page_url, company):
                 location = location_text(posting.get("applicantLocationRequirements"))
             url = posting.get("url") or page_url
             url = urljoin(page_url, url) if isinstance(url, str) else page_url
-            if not (title and desc and location and urlparse(url).scheme == "https"):
+            if not (title and urlparse(url).scheme == "https" and urlparse(url).hostname):
                 continue
             jobs.append({
                 "id": hashlib.sha256(url.encode()).hexdigest()[:16],
