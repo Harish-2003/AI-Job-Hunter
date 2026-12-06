@@ -136,7 +136,8 @@ def daily_order_key(value, day):
 def unique_companies_ordered(jobs, limit=None, day=None):
     """One per company first; then round-robin extras until limit.
 
-    Pick one opening per company before filling remaining slots fairly.\n    Sort by stated minimum years ascending; rotate ties daily.
+    Pick one opening per company before filling remaining slots fairly.
+    Sort by stated minimum years ascending; rotate ties daily.
     """
     day = day or datetime.now(timezone.utc).date().isoformat()
     groups = {}
@@ -176,8 +177,8 @@ def unique_companies_ordered(jobs, limit=None, day=None):
         for company in available:
             result.append(groups[company].pop(0))
             if len(result) >= cap:
-                return result
-    return result
+                return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
+    return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
 
 
 def format_job(job):
