@@ -140,6 +140,19 @@
       "seeds": [
         "https://hyderabadstartupsmap.lol/jobs"
       ]
+    },
+    {
+      "company": "Bangalore Startup Map",
+      "kind": "startup-directory",
+      "homepage": "https://www.bangalorestartupmap.com/",
+      "seeds": [
+        "https://www.bangalorestartupmap.com/?hiring=1",
+        "https://www.bangalorestartupmap.com/company/sarvam-ai",
+        "https://www.bangalorestartupmap.com/company/toddle",
+        "https://www.bangalorestartupmap.com/company/kirana-club",
+        "https://www.bangalorestartupmap.com/company/teachmint",
+        "https://www.bangalorestartupmap.com/company/bosch-global-software-technologies"
+      ]
     }
   ],
   "weekly_career_page_scan_day": "sunday"
