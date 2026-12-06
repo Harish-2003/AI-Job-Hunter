@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
 
 USER_AGENT = "AI-Job-Hunter/1.0 (public career listings; weekly checks)"
 MAX_PAGES_PER_COMPANY = 24
@@ -126,12 +127,55 @@ def permitted(url, robot_cache):
     return rules is not None and rules.can_fetch(USER_AGENT, url)
 
 
+def discover_job_urls(source, robots_cache, log=print):
+    """Discover a small sample via public sitemaps without following site links."""
+    host = urlparse(source["homepage"]).hostname
+    if not host:
+        return []
+    if not permitted(source["homepage"], robots_cache):
+        return []
+    rules = robots_cache.get(host)
+    discovered_maps = rules.site_maps() if rules else None
+    candidates = list(discovered_maps or [])
+    candidates.append(f"https://{host}/sitemap.xml")
+    seen_maps, found, seen_jobs = set(), [], set()
+    for sitemap_url in candidates[:5]:
+        if sitemap_url in seen_maps or urlparse(sitemap_url).hostname != host:
+            continue
+        seen_maps.add(sitemap_url)
+        if not permitted(sitemap_url, robots_cache):
+            continue
+        try:
+            req = Request(sitemap_url, headers={"User-Agent": USER_AGENT})
+            with urlopen(req, timeout=8) as response:
+                data = response.read(2_000_000)
+            root = ElementTree.fromstring(data)
+            locations = [node.text.strip() for node in root.iter()
+                         if node.tag.endswith("loc") and node.text]
+            for link in locations[:1500]:
+                if urlparse(link).hostname != host:
+                    continue
+                # Sitemap indexes often point to job-specific sitemaps.
+                if link.endswith(".xml") and len(candidates) < 8:
+                    candidates.append(link)
+                elif re.search(r"/(?:job|jobs|position|positions)/", urlparse(link).path, re.I):
+                    if link not in seen_jobs:
+                        seen_jobs.add(link)
+                        found.append(link)
+                        if len(found) >= 18:
+                            return found
+        except Exception as error:
+            log(f"SKIP sitemap {source['company']}: {type(error).__name__}")
+    return found
+
+
 def scrape_company(source, log=print):
     """Check a capped list of curated career URLs when robots permits access."""
     cache = {}
     jobs = {}
     allowed_host = urlparse(source["homepage"]).hostname
-    for url in source.get("seeds", [])[:MAX_PAGES_PER_COMPANY]:
+    urls = list(dict.fromkeys(source.get("seeds", []) + discover_job_urls(source, cache, log)))
+    for url in urls[:MAX_PAGES_PER_COMPANY]:
         if urlparse(url).hostname != allowed_host:
             log(f"SKIP {source['company']}: URL outside company careers domain")
             continue
