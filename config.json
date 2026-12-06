@@ -51,7 +51,17 @@
     "Machine Learning",
     "NLP",
     "Selenium",
-    "Playwright"
+    "Playwright",
+    "SAP",
+    "SAP ABAP",
+    "SAP FICO",
+    "SAP HANA",
+    "SAP S/4HANA",
+    "SAP Basis",
+    "SAP MM",
+    "SAP SD",
+    "AI Agents",
+    "Agentic AI"
   ],
   "max_alerts": 30,
   "boards": {
@@ -84,5 +94,6 @@
     ]
   },
   "max_experience_years": 6,
-  "min_experience_years": 1
+  "min_experience_years": 1,
+  "preferred_experience_years": 2
 }
