@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-06T17:38:52.097723+00:00",
+  "career_pages": [
+    {
+      "source": "Wipro",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    },
+    {
+      "source": "Capgemini",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    },
+    {
+      "source": "Cognizant",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    },
+    {
+      "source": "Hyderabad Startups Map",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    },
+    {
+      "source": "Bangalore Startup Map",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    },
+    {
+      "source": "Capgemini India Job Search",
+      "extracted": 0,
+      "matching": 0,
+      "status": "checked",
+      "examples": []
+    }
+  ]
+}
