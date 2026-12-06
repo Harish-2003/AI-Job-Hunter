@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:52:40.387129+00:00",
+  "generated_at": "2026-12-06T17:10:22.324024+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -83,6 +83,30 @@
         "RAG",
         "MCP",
         "AI Agents"
+      ]
+    },
+    {
+      "id": "7cf40a79aa872a2d",
+      "company": "safe",
+      "title": "Software Development Engineer I",
+      "location": "New Delhi",
+      "url": "https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply",
+      "experience": "1–3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": []
+    },
+    {
+      "id": "ed83f8ed53563927",
+      "company": "drivetrain",
+      "title": "Frontend Engineer",
+      "location": "India",
+      "url": "https://jobs.lever.co/drivetrain/cd39cc4e-056e-444c-8c17-9f97e34ddbce/apply",
+      "experience": "1–3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "JavaScript",
+        "AWS"
       ]
     },
     {
@@ -221,6 +245,22 @@
         "RAG",
         "MCP",
         "Agentic AI"
+      ]
+    },
+    {
+      "id": "3cfc33d3caed8cf2",
+      "company": "drivetrain",
+      "title": "Backend Engineer",
+      "location": "India",
+      "url": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+      "experience": "3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "PostgreSQL",
+        "Redis",
+        "Spring",
+        "AWS"
       ]
     },
     {
@@ -384,6 +424,26 @@
       ]
     },
     {
+      "id": "9dbbff601d7b3e7e",
+      "company": "drivetrain",
+      "title": "Site Reliability Engineer - SRE",
+      "location": "India",
+      "url": "https://jobs.lever.co/drivetrain/d1bc29ad-d0aa-47c8-8785-1094f279ccff/apply",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Git",
+        "CI/CD"
+      ]
+    },
+    {
       "id": "1d259731ddd8a586",
       "company": "okta",
       "title": "Staff Software Engineer",
@@ -534,87 +594,6 @@
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "location": "Bengaluru, India",
       "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
-      "experience": "1–2 years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "Python",
-        "JavaScript",
-        "SQL",
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
-        "React",
-        "Next.js",
-        "FastAPI",
-        "Flask",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Docker",
-        "Git",
-        "CI/CD",
-        "GraphQL",
-        "REST",
-        "LangGraph",
-        "RAG",
-        "LLM",
-        "NLP",
-        "AI Agents",
-        "Agentic AI"
-      ]
-    },
-    {
-      "id": "8806ac05d87f30bd",
-      "company": "zscaler",
-      "title": "Sr. Software Development Engineer (Backend Dev - C)",
-      "location": "Bangalore, IND",
-      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271582007",
-      "experience": "3+ years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "Linux",
-        "Git"
-      ]
-    },
-    {
-      "id": "19769c840bcad87b",
-      "company": "databricks",
-      "title": "Global SAP Consolidations Manager",
-      "location": "Bengaluru, India",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8688875002",
-      "experience": "10+ years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "Go",
-        "SAP",
-        "SAP S/4HANA"
-      ]
-    },
-    {
-      "id": "9d7ce0a5bb724212",
-      "company": "okta",
-      "title": "Senior Site Reliability Engineer",
-      "location": "Bengaluru, India",
-      "url": "https://www.okta.com/company/careers/opportunity/7963271?gh_jid=7963271",
-      "experience": "3+ years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "SQL",
-        "AWS",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "Terraform",
-        "Microservices",
-        "Machine Learning"
-      ]
-    },
-    {
-      "id": "11b9251449ca845a",
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "location": "Bangalore",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "experience": "1–2 years (mentioned)",
       "salary": "Not disclosed",
       "skills": [

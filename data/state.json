@@ -428,7 +428,7 @@
       "status": "notified"
     },
     "6b8b471ab224df5f": {
-      "title": "Senior Software Engineer \u2013 Tooling & Platform (Terraform)",
+      "title": "Senior Software Engineer – Tooling & Platform (Terraform)",
       "company": "okta",
       "url": "https://www.okta.com/company/careers/opportunity/7765038?gh_jid=7765038",
       "status": "notified"
@@ -635,6 +635,30 @@
       "title": "SAP Functional SME",
       "company": "databricks",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002",
+      "status": "notified"
+    },
+    "7cf40a79aa872a2d": {
+      "title": "Software Development Engineer I",
+      "company": "safe",
+      "url": "https://jobs.lever.co/safe/6c2f5678-38a5-40ac-a0d7-f5274a1fd620/apply",
+      "status": "notified"
+    },
+    "ed83f8ed53563927": {
+      "title": "Frontend Engineer",
+      "company": "drivetrain",
+      "url": "https://jobs.lever.co/drivetrain/cd39cc4e-056e-444c-8c17-9f97e34ddbce/apply",
+      "status": "notified"
+    },
+    "3cfc33d3caed8cf2": {
+      "title": "Backend Engineer",
+      "company": "drivetrain",
+      "url": "https://jobs.lever.co/drivetrain/e2aafad8-a785-4515-9e3f-2b4981b727b8/apply",
+      "status": "notified"
+    },
+    "9dbbff601d7b3e7e": {
+      "title": "Site Reliability Engineer - SRE",
+      "company": "drivetrain",
+      "url": "https://jobs.lever.co/drivetrain/d1bc29ad-d0aa-47c8-8785-1094f279ccff/apply",
       "status": "notified"
     }
   }
