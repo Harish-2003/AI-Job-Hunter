@@ -228,12 +228,24 @@ def export_instagram_jobs(jobs, path=ROOT/'data/instagram_jobs.json'):
     temp.replace(path)
 
 
+def export_scrape_report(sources, path=ROOT/'data/scrape_report.json'):
+    """Public source-level diagnostics, without storing full job descriptions."""
+    payload = {
+        'generated_at': datetime.now(timezone.utc).isoformat(),
+        'career_pages': sources,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n',
+                    encoding='utf-8')
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--dry-run',action='store_true')
     args=p.parse_args()
     state=json.loads(STATE.read_text())
     candidates={}; active_jobs={}; failures=0; successes=0
+    career_report=[]
     for provider, companies in CONFIG['boards'].items():
         for company in companies:
             try:
@@ -254,6 +266,15 @@ def main():
         try:
             rows = scrape_company(source)
             print(f"career/{source['company']}: extracted {len(rows)} postings")
+            matching = sum(select_job(job) is not None for job in rows)
+            career_report.append({
+                'source': source['company'], 'extracted': len(rows),
+                'matching': matching, 'status': 'checked',
+                'examples': [
+                    {'company': j['company'], 'title': j['title'], 'url': j['url']}
+                    for j in rows[:5]
+                ],
+            })
             for job in rows:
                 selected = select_job(job)
                 if selected:
@@ -264,7 +285,12 @@ def main():
         except Exception as e:
             failures += 1
             print('FAILED career', source['company'], type(e).__name__, str(e))
+            career_report.append({
+                'source': source['company'], 'extracted': 0,
+                'matching': 0, 'status': 'error', 'error': type(e).__name__,
+            })
         time.sleep(1)
+    if not args.dry_run: export_scrape_report(career_report)
     if not successes: raise RuntimeError('All job boards failed')
     jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
     if not args.dry_run:
