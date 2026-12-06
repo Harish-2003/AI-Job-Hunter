@@ -93,11 +93,19 @@ def experience(title, description):
 def select_job(job):
     if not INDIA.search(job['location']) or not TECH.search(job['title']): return None
     bounds = experience_bounds(job['title'], job['description'])
-    if bounds is None: return None
-    minimum, maximum = bounds
-    if minimum > MAX_YEARS or (maximum is not None and maximum < MIN_YEARS): return None
-    # '0 years experience' alone is fresher-only and outside this range.
-    if minimum < MIN_YEARS and maximum is None: return None
+    if bounds is None:
+        # Startup directory cards often omit years. Accept only explicit
+        # junior/mid-level engineering titles; rank these as unknown last.
+        if not (job.get('source') and job.get('experience_unspecified')):
+            return None
+        if re.search(r'\b(?:senior|sr\.?|staff|principal|lead|manager|director|head|architect|intern)\b',
+                     job['title'], re.I):
+            return None
+    else:
+        minimum, maximum = bounds
+        if minimum > MAX_YEARS or (maximum is not None and maximum < MIN_YEARS): return None
+        # '0 years experience' alone is fresher-only and outside this range.
+        if minimum < MIN_YEARS and maximum is None: return None
     text = job['description'] + ' ' + job['title']
     skills = [s for s in CONFIG.get('skills',[]) if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)',text,re.I)]
     match = re.search(r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?(?:LPA|lakhs?\s+per\s+annum)\b',job['description'],re.I)
@@ -105,7 +113,9 @@ def select_job(job):
     if match:
         low,high = float(match[1]),float(match[2] or match[1])
         salary = (f'{low:g}–{high:g}' if low!=high else f'{low:g}') + ' LPA (mentioned)'
-    return dict(job,skills=skills,experience=experience(job['title'],job['description']),salary=salary)
+    years = ('Not specified (verify on employer page)' if bounds is None
+             else experience(job['title'],job['description']))
+    return dict(job,skills=skills,experience=years,salary=salary)
 
 def preferred_experience_year(job):
     """Prefer roles open to 2 years, then 3-6, then 1. Unknown goes last."""
