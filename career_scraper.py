@@ -10,7 +10,7 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 USER_AGENT = "AI-Job-Hunter/1.0 (public career listings; weekly checks)"
-MAX_PAGES_PER_COMPANY = 24
+MAX_PAGES_PER_COMPANY = 12
 
 
 class JobDataParser(HTMLParser):
@@ -63,12 +63,14 @@ def location_text(value):
     if isinstance(value, list):
         return ", ".join(filter(None, (location_text(v) for v in value)))
     if isinstance(value, dict):
+        if "name" in value and len(value) <= 2:
+            return as_text(value.get("name"))
         address = value.get("address", value)
         if isinstance(address, dict):
             return ", ".join(filter(None, [
                 as_text(address.get("addressLocality")),
                 as_text(address.get("addressRegion")),
-                as_text(address.get("addressCountry"))
+                location_text(address.get("addressCountry"))
             ]))
         return as_text(address)
     return as_text(value)
@@ -101,7 +103,7 @@ def parse_jobpostings(page_html, page_url, company):
     return jobs
 
 
-def fetch_html(url, timeout=9):
+def fetch_html(url, timeout=6):
     req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
     with urlopen(req, timeout=timeout) as response:
         content_type = response.headers.get("Content-Type", "")
@@ -150,7 +152,7 @@ def discover_job_urls(source, robots_cache, log=print):
             continue
         try:
             req = Request(sitemap_url, headers={"User-Agent": USER_AGENT})
-            with urlopen(req, timeout=8) as response:
+            with urlopen(req, timeout=5) as response:
                 data = response.read(2_000_000)
             root = ElementTree.fromstring(data)
             locations = [node.text.strip() for node in root.iter()
