@@ -132,6 +132,14 @@
         "https://careers.cognizant.com/india-en/jobs/00070617601/ai-engineer/",
         "https://careers.cognizant.com/india-en/jobs/00070672871/software-engineer/"
       ]
+    },
+    {
+      "company": "Hyderabad Startups Map",
+      "kind": "startup-directory",
+      "homepage": "https://hyderabadstartupsmap.lol/",
+      "seeds": [
+        "https://hyderabadstartupsmap.lol/jobs"
+      ]
     }
   ],
   "weekly_career_page_scan_day": "sunday"
