@@ -104,6 +104,44 @@ def select_job(job):
         salary = (f'{low:g}–{high:g}' if low!=high else f'{low:g}') + ' LPA (mentioned)'
     return dict(job,skills=skills,experience=experience(job['title'],job['description']),salary=salary)
 
+def preferred_experience_year(job):
+    """Prefer roles open to 2 years, then 3-6, then 1. Unknown goes last."""
+    bounds = experience_bounds(job['title'], job['description'])
+    if bounds is None:
+        return (100, 100)
+    low, high = bounds
+    ceiling = MAX_YEARS if high is None else min(high, MAX_YEARS)
+    floor = max(low, MIN_YEARS)
+    if floor > ceiling:
+        return (100, 100)
+    if floor <= 2 <= ceiling:
+        return (0, 2)
+    if floor > 2:
+        return (1, floor)
+    return (2, floor)
+
+
+def unique_companies_ordered(jobs, limit=None):
+    """Choose at most one opening per company in a daily digest."""
+    ordered = sorted(jobs, key=lambda job: (
+        preferred_experience_year(job),
+        job['company'].casefold(),
+        job['title'].casefold(),
+        job['id'],
+    ))
+    results = []
+    seen_companies = set()
+    for job in ordered:
+        company_key = ' '.join(job['company'].casefold().split())
+        if company_key in seen_companies:
+            continue
+        seen_companies.add(company_key)
+        results.append(job)
+        if limit is not None and len(results) >= limit:
+            break
+    return results
+
+
 def format_job(job):
     skills = ', '.join(job['skills'][:12]) or 'Not specified'
     if len(job['skills'])>12: skills += ', ...'
@@ -161,9 +199,9 @@ def main():
                 failures+=1; print('FAILED',provider,company,type(e).__name__,str(e))
             time.sleep(.5)
     if not successes: raise RuntimeError('All job boards failed')
-    jobs=list(candidates.values())[:CONFIG['max_alerts']]
+    jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
     if not args.dry_run:
-        export_instagram_jobs(list(active_jobs.values()))
+        export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG['max_alerts']))
     summary=f'Daily job hunt: {len(candidates)} unseen India tech jobs; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     if not args.dry_run: send(summary)
