@@ -139,7 +139,10 @@ def discover_job_urls(source, robots_cache, log=print):
     candidates = list(discovered_maps or [])
     candidates.append(f"https://{host}/sitemap.xml")
     seen_maps, found, seen_jobs = set(), [], set()
-    for sitemap_url in candidates[:5]:
+    index = 0
+    while index < len(candidates) and index < 8:
+        sitemap_url = candidates[index]
+        index += 1
         if sitemap_url in seen_maps or urlparse(sitemap_url).hostname != host:
             continue
         seen_maps.add(sitemap_url)
