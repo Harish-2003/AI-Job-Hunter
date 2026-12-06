@@ -153,6 +153,14 @@
         "https://www.bangalorestartupmap.com/company/teachmint",
         "https://www.bangalorestartupmap.com/company/bosch-global-software-technologies"
       ]
+    },
+    {
+      "company": "Capgemini India Job Search",
+      "kind": "service",
+      "homepage": "https://www.capgemini.com/",
+      "seeds": [
+        "https://www.capgemini.com/careers/join-capgemini/job-search/?page=1&size=11&country_code=en-in"
+      ]
     }
   ],
   "max_instagram_jobs": 30
