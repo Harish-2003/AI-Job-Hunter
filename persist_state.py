@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FILES = ("data/state.json", "data/instagram_jobs.json")
+FILES = ("data/state.json", "data/instagram_jobs.json", "data/scrape_report.json")
 
 
 def git(*args):
@@ -71,6 +71,14 @@ def persist():
             if timestamp(new_feed) >= timestamp(current_feed):
                 (ROOT / FILES[1]).write_text(
                     json.dumps(new_feed, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+
+            current_report = read_json(ROOT / FILES[2], {})
+            new_report = read_json(snapshot / FILES[2], {})
+            if timestamp(new_report) >= timestamp(current_report):
+                (ROOT / FILES[2]).write_text(
+                    json.dumps(new_report, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8",
                 )
 
