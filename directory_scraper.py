@@ -58,8 +58,6 @@ def parse_directory_cards(page_html, page_url, source_name, default_location="")
         if head is None:
             continue
         title = head.get_text(" ", strip=True)
-        if not JOB_TITLE.search(title):
-            continue
         # Company is most often the text next to the logo, immediately below
         # the job title. Prefer explicit company metadata when available.
         company_node = card.select_one("[data-company], .company-name, [class*='companyName'], [class*='company-name']")
