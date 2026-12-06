@@ -54,7 +54,7 @@ TECH = re.compile(
     r'autonomous ai|sap(?:\s+(?:abap|basis|fico|fi|co|mm|sd|hana|s/4hana|bw|bpc|consultant|developer|engineer|technical consultant|functional consultant))?|'
     r'abap developer|abap consultant)\b', re.I
 )
-MIN_YEARS = CONFIG.get('min_experience_years', 1)
+MIN_YEARS = CONFIG.get('min_experience_years', 0)
 MAX_YEARS = CONFIG.get('max_experience_years', 6)
 
 def experience_bounds(title, description):
@@ -104,8 +104,7 @@ def select_job(job):
     else:
         minimum, maximum = bounds
         if minimum > MAX_YEARS or (maximum is not None and maximum < MIN_YEARS): return None
-        # '0 years experience' alone is fresher-only and outside this range.
-        if minimum < MIN_YEARS and maximum is None: return None
+        # Accept explicit zero-year requirements when the configured minimum is 0.
     text = job['description'] + ' ' + job['title']
     skills = [s for s in CONFIG.get('skills',[]) if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)',text,re.I)]
     match = re.search(r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?(?:LPA|lakhs?\s+per\s+annum)\b',job['description'],re.I)
@@ -118,7 +117,7 @@ def select_job(job):
     return dict(job,skills=skills,experience=years,salary=salary)
 
 def preferred_experience_year(job):
-    """Prefer roles open to 2 years, then 3-6, then 1. Unknown goes last."""
+    """Prefer roles open to 2 years, then 3-6, then 1, then 0. Unknown last."""
     bounds = experience_bounds(job['title'], job['description'])
     if bounds is None:
         return (100, 100)
@@ -134,9 +133,9 @@ def preferred_experience_year(job):
         return (0, 0)
     if high is not None and floor <= preferred <= ceiling:
         return (0, 1)
-    # A standalone "1 year experience" is not the same as a 1-3 year range.
+    # Prefer 1-year openings before fresher-only 0-year openings.
     if low < preferred:
-        return (2, low)
+        return (2, -low)
     return (1, floor)
 
 
