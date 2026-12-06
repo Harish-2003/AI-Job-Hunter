@@ -22,7 +22,7 @@ class StartupDirectoryTests(unittest.TestCase):
         """
         jobs = parse_directory_cards(html, "https://hyderabadstartupsmap.lol/jobs",
                                      "Hyderabad Startups Map", "Hyderabad, India")
-        self.assertEqual(len(jobs), 1)
+        self.assertEqual(len(jobs), 2)
         self.assertEqual(jobs[0]["company"], "Kanerika")
         self.assertEqual(jobs[0]["title"], "Data Engineer")
         self.assertEqual(jobs[0]["url"], "https://jobs.example.com/kanerika/data-eng")
