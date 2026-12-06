@@ -129,25 +129,57 @@ def preferred_experience_year(job):
     return (1, floor)
 
 
-def unique_companies_ordered(jobs, limit=None):
-    """Choose at most one opening per company in a daily digest."""
-    ordered = sorted(jobs, key=lambda job: (
-        preferred_experience_year(job),
-        job['company'].casefold(),
-        job['title'].casefold(),
-        job['id'],
+def daily_order_key(value, day):
+    """Stable pseudo-random order for one day, different on subsequent days."""
+    return hashlib.sha256(f'{day}:{value}'.encode('utf-8')).hexdigest()
+
+
+def unique_companies_ordered(jobs, limit=None, day=None):
+    """One per company first; then round-robin extras until limit.
+
+    Prefer experience requirements around two years. Within each priority,
+    rotate the company/job order each day instead of alphabetical board order.
+    """
+    day = day or datetime.now(timezone.utc).date().isoformat()
+    groups = {}
+    for job in jobs:
+        company = ' '.join(job['company'].casefold().split())
+        groups.setdefault(company, []).append(job)
+    for company, openings in groups.items():
+        openings.sort(key=lambda j: (
+            preferred_experience_year(j),
+            daily_order_key(j['id'], day),
+        ))
+
+    # First pass guarantees a chance for every company with an eligible job.
+    companies = sorted(groups, key=lambda name: (
+        preferred_experience_year(groups[name][0]),
+        daily_order_key(name, day),
     ))
-    results = []
-    seen_companies = set()
-    for job in ordered:
-        company_key = ' '.join(job['company'].casefold().split())
-        if company_key in seen_companies:
-            continue
-        seen_companies.add(company_key)
-        results.append(job)
-        if limit is not None and len(results) >= limit:
+    result = []
+    cap = float('inf') if limit is None else limit
+    if cap <= 0:
+        return result
+    for company in companies:
+        result.append(groups[company].pop(0))
+        if len(result) >= cap:
+            return result
+
+    # Second pass fills remaining slots fairly, rather than letting a board
+    # with many listings monopolize the entire digest.
+    while len(result) < cap:
+        available = [name for name in companies if groups[name]]
+        if not available:
             break
-    return results
+        available.sort(key=lambda name: (
+            preferred_experience_year(groups[name][0]),
+            daily_order_key(name, day),
+        ))
+        for company in available:
+            result.append(groups[company].pop(0))
+            if len(result) >= cap:
+                return result
+    return result
 
 
 def format_job(job):
