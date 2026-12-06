@@ -66,6 +66,20 @@ class Tests(unittest.TestCase):
         with patch.dict('os.environ', {'TELEGRAM_CHAT_ID': '12345'}), patch('main.telegram') as api:
             send('test',[[{'text':'View Job','url':'https://example.com'}]])
             self.assertEqual(api.call_args.args[1]['reply_markup']['inline_keyboard'],[[{'text':'View Job','url':'https://example.com'}]])
+    def test_startup_directory_unknown_experience(self):
+        j = self.job(title='Data Engineer', description='Python and SQL',
+                     source='Hyderabad Startups Map',
+                     experience_unspecified=True)
+        selected = select_job(j)
+        self.assertIsNotNone(selected)
+        self.assertIn('Not specified', selected['experience'])
+
+    def test_startup_directory_excludes_unknown_senior(self):
+        j = self.job(title='Senior Frontend Engineer', description='React',
+                     source='Hyderabad Startups Map',
+                     experience_unspecified=True)
+        self.assertIsNone(select_job(j))
+
     def test_sap_roles(self):
         for title in ('SAP Consultant', 'SAP ABAP Developer', 'SAP FICO Consultant',
                       'SAP Basis Engineer', 'ABAP Developer'):
