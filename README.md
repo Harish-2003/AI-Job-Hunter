@@ -25,6 +25,10 @@ The system prioritizes openings compatible with **2 years of experience**, then 
 
 If your GitHub repository is public, its job history is visible in the repository and commit history; never commit secrets. Bot API rate limits and GitHub Actions free usage limits apply.
 
+### Hyderabad Startups Map
+
+The public [Hyderabad Startups Map jobs board](https://hyderabadstartupsmap.lol/jobs) is registered as a weekly career-page source (Sunday UTC). The collector checks its `robots.txt`, the `/jobs` page and a bounded number of job URLs discoverable in permitted sitemaps. It publishes **only structured `JobPosting` records** with a job title, location, description and HTTPS destination that also pass the existing filters. The website may render jobs through JavaScript, and its public API and live DOM format were **not verified** during integration. In that case the current HTML collector will find zero jobs; this is a safe starting integration, **not confirmation that jobs are being scraped successfully**. Do not scrape protected APIs or bypass access controls. Confirm whether the site owner offers a supported public feed or documented API before extending the adapter.
+
 ### Adding more product or service companies
 
 1. Prefer a public ATS endpoint where available: add a verified board slug to the corresponding `boards` list in `config.json`.
