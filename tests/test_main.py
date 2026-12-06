@@ -84,7 +84,7 @@ class Tests(unittest.TestCase):
         ]
         selected = unique_companies_ordered(jobs, 30)
         self.assertEqual(len(selected), 2)
-        self.assertEqual([j['id'] for j in selected], ['c', 'b'])
+        self.assertEqual(set(j['id'] for j in selected), {'c', 'b'})
 
     def test_two_year_jobs_first(self):
         jobs = [
@@ -96,6 +96,37 @@ class Tests(unittest.TestCase):
         ]
         selected = unique_companies_ordered(jobs)
         self.assertEqual([j['id'] for j in selected], ['two','range','three','five','one'])
+
+    def test_fills_remaining_slots_with_repeat_companies(self):
+        jobs = [
+            self.job(id='a1', company='Alpha', description='2 years experience'),
+            self.job(id='a2', company='Alpha', description='3 years experience'),
+            self.job(id='a3', company='Alpha', description='4 years experience'),
+            self.job(id='b1', company='Beta', description='2 years experience'),
+            self.job(id='b2', company='Beta', description='3 years experience'),
+        ]
+        chosen = unique_companies_ordered(jobs, limit=4, day='2026-12-06')
+        self.assertEqual(len(chosen), 4)
+        self.assertEqual({j['company'] for j in chosen[:2]}, {'Alpha','Beta'})
+        self.assertEqual(len({j['id'] for j in chosen}), 4)
+
+    def test_daily_randomization_is_stable_and_rotates(self):
+        jobs = [self.job(id=str(i), company=f'Company {i}',
+                         description='2 years experience') for i in range(25)]
+        day1 = unique_companies_ordered(jobs, limit=20, day='2026-12-06')
+        day1_repeat = unique_companies_ordered(jobs, limit=20, day='2026-12-06')
+        day2 = unique_companies_ordered(jobs, limit=20, day='2026-12-07')
+        self.assertEqual([j['id'] for j in day1], [j['id'] for j in day1_repeat])
+        self.assertNotEqual([j['id'] for j in day1], [j['id'] for j in day2])
+
+    def test_one_company_not_repeated_when_enough_distinct_companies(self):
+        jobs = [self.job(id=f'alpha{i}', company='Alpha',
+                         description='2 years experience') for i in range(12)]
+        jobs += [self.job(id=str(i), company=f'Other {i}',
+                          description='3 years experience') for i in range(10)]
+        chosen = unique_companies_ordered(jobs, limit=10, day='2026-12-06')
+        self.assertEqual(len(chosen), 10)
+        self.assertEqual(len({j['company'] for j in chosen}), 10)
 
     def test_company_limit(self):
         jobs = [self.job(id=str(i),company=f'Company{i}',description='2 years experience') for i in range(40)]
