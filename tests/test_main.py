@@ -36,10 +36,10 @@ class Tests(unittest.TestCase):
                       'Data Engineer', 'Machine Learning Engineer'):
             with self.subTest(title=title):
                 self.assertIsNotNone(select_job(self.job(title=title,description='0-2 years experience')))
-    def test_unrelated_roles_included(self):
+    def test_unrelated_roles_excluded(self):
         for title in ('Engineering Manager', 'IT Support Technician', 'Sales Manager'):
             with self.subTest(title=title):
-                self.assertIsNotNone(select_job(self.job(title=title,description='Python, 2 years experience')))
+                self.assertIsNone(select_job(self.job(title=title,description='Python, 2 years experience')))
     def test_max_daily_alerts(self):
         from main import CONFIG
         self.assertEqual(CONFIG['max_alerts'],50)
@@ -53,7 +53,7 @@ class Tests(unittest.TestCase):
     def test_foreign(self):
         self.assertIsNotNone(select_job(self.job(location='London')))
     def test_non_tech(self):
-        self.assertIsNotNone(select_job(self.job(title='Marketing Associate')))
+        self.assertIsNone(select_job(self.job(title='Marketing Associate')))
     def test_skills(self):
         self.assertIn('FastAPI',select_job(self.job())['skills'])
     def test_years_range(self):
