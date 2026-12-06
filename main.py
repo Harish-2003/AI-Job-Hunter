@@ -99,7 +99,7 @@ def is_india_location(location):
     """
     if not isinstance(location, str) or not location.strip():
         return False
-    if re.search(r'\b(?:india|in-[a-z]{2})\b', location, re.I):
+    if re.search(r'\b(?:india)\b', location, re.I):
         return True
     if re.search(r'\b(?:united states|usa|u\.s\.a\.|united kingdom|uk|canada|australia|germany|france|singapore|uae|united arab emirates|netherlands)\b', location, re.I):
         return False
