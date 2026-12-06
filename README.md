@@ -4,7 +4,7 @@ Daily notifications from configured company job boards and permitted public care
 
 ## Current job selection behavior
 
-The bot filters **technical job titles only** (software engineering, backend/frontend, AI/ML, data, DevOps, QA, mobile, SAP and related roles). Sales, marketing, general management and other non-tech jobs are excluded. It has **no location or years-of-experience eligibility restrictions**, so senior and international technical roles can still appear. No salary threshold is applied. A listing must still have a title, company and valid HTTPS application URL; sites whose access rules prohibit collection are skipped.
+The bot filters **technical job titles only** (software engineering, backend/frontend, AI/ML, data, DevOps, QA, mobile, SAP and related roles). Sales, marketing, general management and other non-tech jobs are excluded. It includes **India-based openings only**, using India or recognized Indian cities in the job's stated location. Remote positions are eligible when explicitly listed for India; global, unspecified and foreign-only locations are excluded. There is **no years-of-experience eligibility restriction**, so entry-level and senior technical roles can both appear. No salary threshold is applied. A listing must still have a title, company and valid HTTPS application URL; sites whose access rules prohibit collection are skipped.
 
 The notifications are **sorted by the minimum experience mentioned in the listing, lowest first** (0 years, 1 year, 2 years, and so on). Internship/graduate job titles without stated years are placed after numeric experience listings, followed by other jobs with unknown experience. Experience extraction from text is approximate, so verify requirements on the employer's page.
 
