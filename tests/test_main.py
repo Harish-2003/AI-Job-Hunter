@@ -7,18 +7,18 @@ class Tests(unittest.TestCase):
         return dict(title='Software Engineer',location='Hyderabad, India',
                     description='Python FastAPI SQL. 2 years experience. 4 LPA',
                     company='Example',url='https://example.com/apply',id='x') | kw
-    def test_senior_above_6_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Senior Software Engineer', description='Python. 10+ years experience')))
+    def test_senior_above_6_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Senior Software Engineer', description='Python. 10+ years experience')))
     def test_senior_within_6_included(self):
         j=select_job(self.job(title='Senior Software Engineer',description='Python, 4-6 years experience'))
         self.assertIsNotNone(j)
         self.assertIn('4–6',j['experience'])
-    def test_seven_plus_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Java Developer',description='7+ years experience')))
+    def test_seven_plus_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Java Developer',description='7+ years experience')))
     def test_six_plus_included(self):
         self.assertIsNotNone(select_job(self.job(title='Python Developer',description='6+ years experience')))
-    def test_unknown_years_excluded(self):
-        self.assertIsNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
+    def test_unknown_years_included(self):
+        self.assertIsNotNone(select_job(self.job(title='AI Engineer',description='Python and LLMs')))
     def test_one_year_included(self):
         self.assertIsNotNone(select_job(self.job(title='Python Developer',description='1 year experience')))
     def test_zero_years_included(self):
@@ -27,8 +27,8 @@ class Tests(unittest.TestCase):
         self.assertIsNotNone(select_job(self.job(title='Backend Developer',description='0-2 years experience')))
     def test_zero_to_zero_included(self):
         self.assertIsNotNone(select_job(self.job(title='Frontend Developer',description='0-0 years experience')))
-    def test_seven_to_ten_excluded(self):
-        self.assertIsNone(select_job(self.job(title='AI Engineer',description='7-10 years experience')))
+    def test_seven_to_ten_included(self):
+        self.assertIsNotNone(select_job(self.job(title='AI Engineer',description='7-10 years experience')))
     def test_common_roles(self):
         for title in ('Python Developer', 'Java Developer', 'Backend Developer',
                       'Frontend Developer', 'Full Stack Engineer', 'AI Engineer',
@@ -36,24 +36,24 @@ class Tests(unittest.TestCase):
                       'Data Engineer', 'Machine Learning Engineer'):
             with self.subTest(title=title):
                 self.assertIsNotNone(select_job(self.job(title=title,description='0-2 years experience')))
-    def test_unrelated_roles_excluded(self):
+    def test_unrelated_roles_included(self):
         for title in ('Engineering Manager', 'IT Support Technician', 'Sales Manager'):
             with self.subTest(title=title):
-                self.assertIsNone(select_job(self.job(title=title,description='Python, 2 years experience')))
+                self.assertIsNotNone(select_job(self.job(title=title,description='Python, 2 years experience')))
     def test_max_daily_alerts(self):
         from main import CONFIG
         self.assertEqual(CONFIG['max_alerts'],50)
         self.assertEqual(CONFIG['max_instagram_jobs'],30)
         self.assertEqual(CONFIG['max_experience_years'],6)
         self.assertEqual(CONFIG['min_experience_years'],0)
-    def test_intern_without_years_excluded(self):
-        self.assertIsNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
+    def test_intern_without_years_included(self):
+        self.assertIsNotNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
     def test_salary_not_filtered(self):
         self.assertIsNotNone(select_job(self.job(description='2 years experience, 4 LPA')))
     def test_foreign(self):
-        self.assertIsNone(select_job(self.job(location='London')))
+        self.assertIsNotNone(select_job(self.job(location='London')))
     def test_non_tech(self):
-        self.assertIsNone(select_job(self.job(title='Marketing Associate')))
+        self.assertIsNotNone(select_job(self.job(title='Marketing Associate')))
     def test_skills(self):
         self.assertIn('FastAPI',select_job(self.job())['skills'])
     def test_years_range(self):
@@ -74,11 +74,11 @@ class Tests(unittest.TestCase):
         self.assertIsNotNone(selected)
         self.assertIn('Not specified', selected['experience'])
 
-    def test_startup_directory_excludes_unknown_senior(self):
+    def test_startup_directory_includes_unknown_senior(self):
         j = self.job(title='Senior Frontend Engineer', description='React',
                      source='Hyderabad Startups Map',
                      experience_unspecified=True)
-        self.assertIsNone(select_job(j))
+        self.assertIsNotNone(select_job(j))
 
     def test_sap_roles(self):
         for title in ('SAP Consultant', 'SAP ABAP Developer', 'SAP FICO Consultant',
@@ -102,7 +102,7 @@ class Tests(unittest.TestCase):
         self.assertEqual({j['company'].casefold() for j in selected[:2]}, {'stripe', 'openai'})
         self.assertEqual(set(j['id'] for j in selected), {'a', 'b', 'c'})
 
-    def test_two_year_jobs_first(self):
+    def test_jobs_sorted_ascending_by_experience(self):
         jobs = [
             self.job(id='five',company='Alpha',description='5 years experience'),
             self.job(id='one',company='Beta',description='1 year experience'),
@@ -111,7 +111,7 @@ class Tests(unittest.TestCase):
             self.job(id='range',company='Epsilon',description='1-3 years experience'),
         ]
         selected = unique_companies_ordered(jobs)
-        self.assertEqual([j['id'] for j in selected], ['two','range','three','five','one'])
+        self.assertEqual([j['id'] for j in selected], ['one','range','two','three','five'])
 
     def test_fills_remaining_slots_with_repeat_companies(self):
         jobs = [
@@ -144,14 +144,43 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(chosen), 10)
         self.assertEqual(len({j['company'] for j in chosen}), 10)
 
-    def test_fresher_jobs_rank_after_one_year_jobs(self):
+    def test_fresher_jobs_rank_before_one_year_jobs(self):
         jobs = [
             self.job(id='zero',company='Zero Ltd',description='0 years experience'),
             self.job(id='two',company='Two Ltd',description='2 years experience'),
             self.job(id='one',company='One Ltd',description='1 year experience'),
         ]
         selected = unique_companies_ordered(jobs, day='2026-12-06')
-        self.assertEqual([j['id'] for j in selected], ['two','one','zero'])
+        self.assertEqual([j['id'] for j in selected], ['zero','one','two'])
+
+    def test_unknown_experience_sorted_last(self):
+        jobs = [
+            self.job(id='unknown', company='UnknownCo', description='No requirement given'),
+            self.job(id='fresher', company='FresherCo', description='0 years experience'),
+            self.job(id='senior', company='SeniorCo', description='12 years experience'),
+            self.job(id='intern', company='InternCo', title='Software Engineering Intern', description='No requirement'),
+        ]
+        selected = unique_companies_ordered(jobs, day='2026-12-06')
+        self.assertEqual([j['id'] for j in selected], ['fresher', 'senior', 'intern', 'unknown'])
+
+    def test_invalid_application_url_rejected(self):
+        self.assertIsNone(select_job(self.job(url='http://example.com/job')))
+        self.assertIsNone(select_job(self.job(url='not-a-url')))
+
+    def test_no_job_title_rejected(self):
+        self.assertIsNone(select_job(self.job(title='')))
+
+    def test_diversity_first_then_global_ascending_order(self):
+        jobs = [
+            self.job(id='alpha0', company='Alpha', description='0 years experience'),
+            self.job(id='alpha1', company='Alpha', description='1 year experience'),
+            self.job(id='beta5', company='Beta', description='5 years experience'),
+        ]
+        chosen = unique_companies_ordered(jobs, limit=3, day='2026-12-06')
+        self.assertEqual([j['id'] for j in chosen], ['alpha0','alpha1','beta5'])
+        self.assertEqual(len(set(j['company'] for j in chosen[:2])), 1)
+        two = unique_companies_ordered(jobs, limit=2, day='2026-12-06')
+        self.assertEqual({j['company'] for j in two}, {'Alpha','Beta'})
 
     def test_company_limit(self):
         jobs = [self.job(id=str(i),company=f'Company{i}',description='2 years experience') for i in range(40)]
