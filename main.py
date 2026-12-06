@@ -112,15 +112,21 @@ def preferred_experience_year(job):
     if bounds is None:
         return (100, 100)
     low, high = bounds
+    preferred = CONFIG.get('preferred_experience_years', 2)
     ceiling = MAX_YEARS if high is None else min(high, MAX_YEARS)
     floor = max(low, MIN_YEARS)
     if floor > ceiling:
         return (100, 100)
-    if floor <= 2 <= ceiling:
-        return (0, 2)
-    if floor > 2:
-        return (1, floor)
-    return (2, floor)
+    # Exact 2-year requirements rank first. Ranges such as 1-3 years
+    # also welcome 2-year applicants, but rank behind explicit 2-year jobs.
+    if low == preferred:
+        return (0, 0)
+    if high is not None and floor <= preferred <= ceiling:
+        return (0, 1)
+    # A standalone "1 year experience" is not the same as a 1-3 year range.
+    if low < preferred:
+        return (2, low)
+    return (1, floor)
 
 
 def unique_companies_ordered(jobs, limit=None):
