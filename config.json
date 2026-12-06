@@ -85,7 +85,14 @@
       "browserstack",
       "freshworks",
       "clevertap",
-      "chargebee"
+      "chargebee",
+      "drivetrain",
+      "gohighlevel",
+      "spreetail",
+      "resilinc",
+      "safe",
+      "entrata",
+      "keyloop"
     ],
     "ashby": [
       "deel",
@@ -95,5 +102,37 @@
   },
   "max_experience_years": 6,
   "min_experience_years": 1,
-  "preferred_experience_years": 2
+  "preferred_experience_years": 2,
+  "career_pages": [
+    {
+      "company": "Wipro",
+      "kind": "service",
+      "homepage": "https://careers.wipro.com/",
+      "seeds": [
+        "https://careers.wipro.com/job/Hyderabad-DEVOPS-ENGINEER-IND-500032/217523-en_US/",
+        "https://careers.wipro.com/job/Software-Engineer/223229-en_US/",
+        "https://careers.wipro.com/job/Gen-AI-Sr-Software-Engineer/221666-en_US/"
+      ]
+    },
+    {
+      "company": "Capgemini",
+      "kind": "service",
+      "homepage": "https://careers.capgemini.com/",
+      "seeds": [
+        "https://careers.capgemini.com/job/Hyderabad-React_js-Developer-Azure-GenAI/1417744833/",
+        "https://careers.capgemini.com/job/Navi-Mumbai-GEN-AI-Developer/1402722133/",
+        "https://careers.capgemini.com/job/Bangalore-APIGEE-Developer/1462016133/"
+      ]
+    },
+    {
+      "company": "Cognizant",
+      "kind": "service",
+      "homepage": "https://careers.cognizant.com/",
+      "seeds": [
+        "https://careers.cognizant.com/india-en/jobs/00070617601/ai-engineer/",
+        "https://careers.cognizant.com/india-en/jobs/00070672871/software-engineer/"
+      ]
+    }
+  ],
+  "weekly_career_page_scan_day": "sunday"
 }
