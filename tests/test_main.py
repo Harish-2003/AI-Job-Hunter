@@ -42,7 +42,8 @@ class Tests(unittest.TestCase):
                 self.assertIsNone(select_job(self.job(title=title,description='Python, 2 years experience')))
     def test_max_daily_alerts(self):
         from main import CONFIG
-        self.assertEqual(CONFIG['max_alerts'],30)
+        self.assertEqual(CONFIG['max_alerts'],50)
+        self.assertEqual(CONFIG['max_instagram_jobs'],30)
         self.assertEqual(CONFIG['max_experience_years'],6)
         self.assertEqual(CONFIG['min_experience_years'],1)
     def test_intern_without_years_excluded(self):
