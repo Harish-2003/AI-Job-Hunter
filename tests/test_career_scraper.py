@@ -55,6 +55,15 @@ class CareerPageTests(unittest.TestCase):
             found = scrape_company(company, log=lambda *args:None)
         self.assertEqual(len(found), 1)
 
+    def test_hyderabad_startup_jobs_board_registered(self):
+        from main import CONFIG
+        sources = [source for source in CONFIG["career_pages"]
+                   if source["company"] == "Hyderabad Startups Map"]
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["seeds"],
+                         ["https://hyderabadstartupsmap.lol/jobs"])
+        self.assertEqual(sources[0]["kind"], "startup-directory")
+
     def test_no_untrusted_http_urls(self):
         data = {"@type":"JobPosting","title":"Engineer",
                 "description":"2 years experience",
