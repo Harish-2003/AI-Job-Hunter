@@ -91,52 +91,41 @@ def experience(title, description):
     return 'Not specified'
 
 def select_job(job):
-    if not INDIA.search(job['location']) or not TECH.search(job['title']): return None
-    bounds = experience_bounds(job['title'], job['description'])
-    if bounds is None:
-        # Startup directory cards often omit years. Accept only explicit
-        # junior/mid-level engineering titles; rank these as unknown last.
-        if not (job.get('source') and job.get('experience_unspecified')):
-            return None
-        if re.search(r'\b(?:senior|sr\.?|staff|principal|lead|manager|director|head|architect|intern)\b',
-                     job['title'], re.I):
-            return None
-    else:
-        minimum, maximum = bounds
-        if minimum > MAX_YEARS or (maximum is not None and maximum < MIN_YEARS): return None
-        # Accept explicit zero-year requirements when the configured minimum is 0.
-    text = job['description'] + ' ' + job['title']
-    skills = [s for s in CONFIG.get('skills',[]) if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)',text,re.I)]
-    match = re.search(r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?(?:LPA|lakhs?\s+per\s+annum)\b',job['description'],re.I)
+    """Keep every real job from a configured source, regardless of role or location."""
+    if not job.get('title') or not job.get('company'):
+        return None
+    url = job.get('url', '')
+    if urlparse(url).scheme != 'https' or not urlparse(url).hostname:
+        return None
+    description = job.get('description') or ''
+    title = job['title']
+    text = description + ' ' + title
+    skills = [s for s in CONFIG.get('skills', [])
+              if re.search(r'(?<!\\w)' + re.escape(s) + r'(?!\\w)', text, re.I)]
+    match = re.search(
+        r'(?:₹|INR\\s*)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:[-–]\\s*(\\d+(?:\\.\\d+)?)\\s*)?'
+        r'(?:LPA|lakhs?\\s+per\\s+annum)\\b',
+        description, re.I,
+    )
     salary = 'Not disclosed'
     if match:
-        low,high = float(match[1]),float(match[2] or match[1])
-        salary = (f'{low:g}–{high:g}' if low!=high else f'{low:g}') + ' LPA (mentioned)'
-    years = ('Not specified (verify on employer page)' if bounds is None
-             else experience(job['title'],job['description']))
-    return dict(job,skills=skills,experience=years,salary=salary)
+        low, high = float(match[1]), float(match[2] or match[1])
+        salary = (f'{low:g}–{high:g}' if low != high else f'{low:g}') + ' LPA (mentioned)'
+    return dict(job, skills=skills,
+                experience=experience(title, description), salary=salary,
+                location=job.get('location') or 'Not specified')
+
 
 def preferred_experience_year(job):
-    """Prefer roles open to 2 years, then 3-6, then 1, then 0. Unknown last."""
-    bounds = experience_bounds(job['title'], job['description'])
-    if bounds is None:
-        return (100, 100)
-    low, high = bounds
-    preferred = CONFIG.get('preferred_experience_years', 2)
-    ceiling = MAX_YEARS if high is None else min(high, MAX_YEARS)
-    floor = max(low, MIN_YEARS)
-    if floor > ceiling:
-        return (100, 100)
-    # Exact 2-year requirements rank first. Ranges such as 1-3 years
-    # also welcome 2-year applicants, but rank behind explicit 2-year jobs.
-    if low == preferred:
-        return (0, 0)
-    if high is not None and floor <= preferred <= ceiling:
-        return (0, 1)
-    # Prefer 1-year openings before fresher-only 0-year openings.
-    if low < preferred:
-        return (2, -low)
-    return (1, floor)
+    """Experience ascending: 0, 1, 2, ... ; unspecified or ambiguous last."""
+    bounds = experience_bounds(job['title'], job.get('description') or '')
+    if bounds is not None:
+        return (0, bounds[0], bounds[1] if bounds[1] is not None else bounds[0])
+    # Internship/graduate titles imply entry-level, but do not assert 0 years.
+    if re.search(r'\\b(?:intern|internship|graduate trainee|new grad|fresher|entry.level)\\b',
+                 job['title'], re.I):
+        return (1, 0, 0)
+    return (2, 0, 0)
 
 
 def daily_order_key(value, day):
@@ -147,8 +136,7 @@ def daily_order_key(value, day):
 def unique_companies_ordered(jobs, limit=None, day=None):
     """One per company first; then round-robin extras until limit.
 
-    Prefer experience requirements around two years. Within each priority,
-    rotate the company/job order each day instead of alphabetical board order.
+    Pick one opening per company before filling remaining slots fairly.\n    Sort by stated minimum years ascending; rotate ties daily.
     """
     day = day or datetime.now(timezone.utc).date().isoformat()
     groups = {}
@@ -169,11 +157,11 @@ def unique_companies_ordered(jobs, limit=None, day=None):
     result = []
     cap = float('inf') if limit is None else limit
     if cap <= 0:
-        return result
+        return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
     for company in companies:
         result.append(groups[company].pop(0))
         if len(result) >= cap:
-            return result
+            return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
 
     # Second pass fills remaining slots fairly, rather than letting a board
     # with many listings monopolize the entire digest.
@@ -294,7 +282,7 @@ def main():
     jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
     if not args.dry_run:
         export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG.get('max_instagram_jobs', 30)))
-    summary=f'Daily job hunt: {len(candidates)} unseen India tech jobs; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
+    summary=f'Daily job hunt: {len(candidates)} unseen jobs from configured sources; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     if not args.dry_run: send(summary)
     for j in jobs:
