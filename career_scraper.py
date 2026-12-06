@@ -8,6 +8,7 @@ from urllib.parse import urlparse, urljoin
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
+from directory_scraper import parse_directory_cards
 
 USER_AGENT = "AI-Job-Hunter/1.0 (public career listings; scheduled checks)"
 MAX_PAGES_PER_COMPANY = 12
@@ -189,7 +190,15 @@ def scrape_company(source, log=print):
             continue
         try:
             page = fetch_html(url)
-            for job in parse_jobpostings(page, url, source["company"]):
+            parsed = parse_jobpostings(page, url, source["company"])
+            if source.get("kind") == "startup-directory":
+                default_location = ("Hyderabad, India" if "hyderabad" in source["company"].lower()
+                                    else "Bengaluru, India" if "bangalore" in source["company"].lower()
+                                    else "")
+                parsed.extend(parse_directory_cards(
+                    page, url, source["company"], default_location=default_location))
+            log(f"Career page {source['company']} {url}: {len(parsed)} job records")
+            for job in parsed:
                 jobs[job["id"]] = job
         except Exception as error:
             log(f"FAILED career page {source['company']}: {type(error).__name__}: {error}")
