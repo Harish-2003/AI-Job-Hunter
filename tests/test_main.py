@@ -51,7 +51,23 @@ class Tests(unittest.TestCase):
     def test_salary_not_filtered(self):
         self.assertIsNotNone(select_job(self.job(description='2 years experience, 4 LPA')))
     def test_foreign(self):
-        self.assertIsNotNone(select_job(self.job(location='London')))
+        self.assertIsNone(select_job(self.job(location='London')))
+
+    def test_india_city_and_remote_india_included(self):
+        for location in ('Bengaluru, India', 'Hyderabad, Telangana', 'Pune', 'Remote - India'):
+            with self.subTest(location=location):
+                self.assertIsNotNone(select_job(self.job(location=location)))
+
+    def test_unknown_or_global_location_excluded(self):
+        for location in ('', 'Remote', 'Anywhere', 'Worldwide', 'Not specified', None):
+            with self.subTest(location=location):
+                self.assertIsNone(select_job(self.job(location=location)))
+
+    def test_foreign_country_takes_precedence_over_city(self):
+        self.assertIsNone(select_job(self.job(location='Hyderabad, USA')))
+        self.assertIsNone(select_job(self.job(location='London, UK')))
+        self.assertIsNotNone(select_job(self.job(location='India / United States')))
+
     def test_non_tech(self):
         self.assertIsNone(select_job(self.job(title='Marketing Associate')))
     def test_skills(self):
