@@ -82,9 +82,10 @@ class Tests(unittest.TestCase):
             self.job(id='b',company='stripe',description='2 years experience'),
             self.job(id='c',company='OpenAI',description='2 years experience'),
         ]
-        selected = unique_companies_ordered(jobs, 30)
-        self.assertEqual(len(selected), 2)
-        self.assertEqual(set(j['id'] for j in selected), {'c', 'b'})
+        selected = unique_companies_ordered(jobs, 30, day='2026-12-06')
+        self.assertEqual(len(selected), 3)
+        self.assertEqual({j['company'].casefold() for j in selected[:2]}, {'stripe', 'openai'})
+        self.assertEqual(set(j['id'] for j in selected), {'a', 'b', 'c'})
 
     def test_two_year_jobs_first(self):
         jobs = [
