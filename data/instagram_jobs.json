@@ -1,7 +1,25 @@
 {
-  "generated_at": "2026-12-06T16:48:28.659794+00:00",
+  "generated_at": "2026-12-06T16:52:40.387129+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
+    {
+      "id": "1d13124d3535ed20",
+      "company": "okta",
+      "title": "Staff Software Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://www.okta.com/company/careers/opportunity/8236504?gh_jid=8236504",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "JavaScript",
+        "Spring",
+        "Spring Boot",
+        "AWS",
+        "GCP",
+        "Machine Learning"
+      ]
+    },
     {
       "id": "19e7fff2c803c3fb",
       "company": "mongodb",
@@ -28,26 +46,6 @@
       ]
     },
     {
-      "id": "657e95c384c7c642",
-      "company": "okta",
-      "title": "Manager, Site Reliability Engineer",
-      "location": "Bengaluru",
-      "url": "https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323",
-      "experience": "8+ years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "Java",
-        "Go",
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Terraform",
-        "Linux",
-        "CI/CD",
-        "Machine Learning"
-      ]
-    },
-    {
       "id": "57ff4f8ac425215f",
       "company": "rubrik",
       "title": "Software Engineer - Enterprise Apps",
@@ -68,23 +66,23 @@
       ]
     },
     {
-      "id": "db12fb4ea0d38e88",
+      "id": "1aab7f0a0ba18b09",
       "company": "zscaler",
-      "title": "Production Engineer (SRE/Dev - Python)",
+      "title": "Senior Software Development Engineer",
       "location": "Bangalore, IND",
-      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271559007",
-      "experience": "2–3 years (mentioned)",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5278559007",
+      "experience": "5+ years (mentioned)",
       "salary": "Not disclosed",
       "skills": [
         "Python",
-        "C++",
-        "Go",
         "AWS",
         "Azure",
         "GCP",
-        "Terraform",
-        "Linux",
-        "Machine Learning"
+        "Docker",
+        "CI/CD",
+        "RAG",
+        "MCP",
+        "AI Agents"
       ]
     },
     {
@@ -117,6 +115,533 @@
         "Kubernetes",
         "Terraform",
         "CI/CD"
+      ]
+    },
+    {
+      "id": "e3f8f70f52f6cb18",
+      "company": "okta",
+      "title": "Senior Software Engineer - Fullstack",
+      "location": "Bengaluru, India",
+      "url": "https://www.okta.com/company/careers/opportunity/8203481?gh_jid=8203481",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "AWS",
+        "Terraform",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LLM",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "db12fb4ea0d38e88",
+      "company": "zscaler",
+      "title": "Production Engineer (SRE/Dev - Python)",
+      "location": "Bangalore, IND",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271559007",
+      "experience": "2–3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "C++",
+        "Go",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Linux",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "ea5e84effe69fc63",
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "location": "Bangalore, India",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Flask",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Git",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LangGraph",
+        "RAG",
+        "LLM",
+        "NLP",
+        "AI Agents",
+        "Agentic AI"
+      ]
+    },
+    {
+      "id": "a24113e0ef107623",
+      "company": "mongodb",
+      "title": "Software Engineer 3, AI Framework Integrations",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8127772",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "C#",
+        "Go",
+        "Rust",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "MCP",
+        "Agentic AI"
+      ]
+    },
+    {
+      "id": "703114d52ee718f6",
+      "company": "databricks",
+      "title": "Staff Software Engineer (Data Platform)",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7652016002",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "CI/CD",
+        "Kafka",
+        "Airflow"
+      ]
+    },
+    {
+      "id": "6f96ce04b53141df",
+      "company": "coinbase",
+      "title": "Senior Software Engineer - Data Platform",
+      "location": "Remote - India",
+      "url": "https://www.coinbase.com/careers/positions/8325213?gh_jid=8325213",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Machine Learning",
+        "AI Agents"
+      ]
+    },
+    {
+      "id": "d96cd4a9f5c69b83",
+      "company": "okta",
+      "title": "Manager, Site Reliability Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://www.okta.com/company/careers/opportunity/7247309?gh_jid=7247309",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "Go",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "CI/CD",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "a9fca90e9aca4cf0",
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "location": "Bangalore",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Flask",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Git",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LangGraph",
+        "RAG",
+        "LLM",
+        "NLP",
+        "AI Agents",
+        "Agentic AI"
+      ]
+    },
+    {
+      "id": "9850d1f4e6ce2ea8",
+      "company": "zscaler",
+      "title": "Sr Production Engineer (SRE / Dev-Python)",
+      "location": "Bangalore, IND",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271549007",
+      "experience": "3–5 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "C++",
+        "Go",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "Linux",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "97273be011a712bb",
+      "company": "mongodb",
+      "title": "Software Engineer 3",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8208074",
+      "experience": "4+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "MongoDB",
+        "React",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    {
+      "id": "1232fc33b8b97778",
+      "company": "databricks",
+      "title": "Senior Engineering Manager - Backend ",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002",
+      "experience": "10+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "358f0ada61a020a5",
+      "company": "coinbase",
+      "title": "Senior Machine Learning Engineer",
+      "location": "Remote - India",
+      "url": "https://www.coinbase.com/careers/positions/7739592?gh_jid=7739592",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "AWS",
+        "LangGraph",
+        "LLM",
+        "Machine Learning",
+        "NLP",
+        "AI Agents"
+      ]
+    },
+    {
+      "id": "1d259731ddd8a586",
+      "company": "okta",
+      "title": "Staff Software Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://www.okta.com/company/careers/opportunity/8236496?gh_jid=8236496",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "JavaScript",
+        "Spring",
+        "Spring Boot",
+        "AWS",
+        "GCP",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "d0270bcd604ea019",
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "location": "Bangalore, India",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Flask",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Git",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LangGraph",
+        "RAG",
+        "LLM",
+        "NLP",
+        "AI Agents",
+        "Agentic AI"
+      ]
+    },
+    {
+      "id": "b3c504ef119831d7",
+      "company": "zscaler",
+      "title": "Senior Software Development Engineer",
+      "location": "Bangalore, IND; Mohali, IND",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5298643007",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "REST",
+        "Microservices",
+        "MCP",
+        "LLM"
+      ]
+    },
+    {
+      "id": "f2ec1c8016e7b122",
+      "company": "coinbase",
+      "title": "Senior IT Automation Engineer",
+      "location": "Remote - India",
+      "url": "https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Git",
+        "CI/CD",
+        "Airflow",
+        "AI Agents"
+      ]
+    },
+    {
+      "id": "233db83863fcf4ed",
+      "company": "databricks",
+      "title": "Sr. Software Engineer - Observability",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7925560002",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "C++"
+      ]
+    },
+    {
+      "id": "7704b7b518f27642",
+      "company": "mongodb",
+      "title": "Senior Software Engineer",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8323897",
+      "experience": "6+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Spring",
+        "Spring Boot",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "Kafka",
+        "REST",
+        "Microservices"
+      ]
+    },
+    {
+      "id": "657e95c384c7c642",
+      "company": "okta",
+      "title": "Manager, Site Reliability Engineer",
+      "location": "Bengaluru",
+      "url": "https://www.okta.com/company/careers/opportunity/8432323?gh_jid=8432323",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "Go",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "CI/CD",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "65aa7fddc58480e8",
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "location": "Bengaluru, India",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Flask",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Git",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LangGraph",
+        "RAG",
+        "LLM",
+        "NLP",
+        "AI Agents",
+        "Agentic AI"
+      ]
+    },
+    {
+      "id": "8806ac05d87f30bd",
+      "company": "zscaler",
+      "title": "Sr. Software Development Engineer (Backend Dev - C)",
+      "location": "Bangalore, IND",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271582007",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Linux",
+        "Git"
+      ]
+    },
+    {
+      "id": "19769c840bcad87b",
+      "company": "databricks",
+      "title": "Global SAP Consolidations Manager",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8688875002",
+      "experience": "10+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Go",
+        "SAP",
+        "SAP S/4HANA"
+      ]
+    },
+    {
+      "id": "9d7ce0a5bb724212",
+      "company": "okta",
+      "title": "Senior Site Reliability Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://www.okta.com/company/careers/opportunity/7963271?gh_jid=7963271",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "SQL",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Microservices",
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": "11b9251449ca845a",
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "location": "Bangalore",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Flask",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Git",
+        "CI/CD",
+        "GraphQL",
+        "REST",
+        "LangGraph",
+        "RAG",
+        "LLM",
+        "NLP",
+        "AI Agents",
+        "Agentic AI"
       ]
     }
   ]
