@@ -101,10 +101,10 @@ def select_job(job):
     title = job['title']
     text = description + ' ' + title
     skills = [s for s in CONFIG.get('skills', [])
-              if re.search(r'(?<!\\w)' + re.escape(s) + r'(?!\\w)', text, re.I)]
+              if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)', text, re.I)]
     match = re.search(
-        r'(?:₹|INR\\s*)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:[-–]\\s*(\\d+(?:\\.\\d+)?)\\s*)?'
-        r'(?:LPA|lakhs?\\s+per\\s+annum)\\b',
+        r'(?:₹|INR\s*)?\s*(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?)\s*)?'
+        r'(?:LPA|lakhs?\s+per\s+annum)\b',
         description, re.I,
     )
     salary = 'Not disclosed'
@@ -122,7 +122,7 @@ def preferred_experience_year(job):
     if bounds is not None:
         return (0, bounds[0], bounds[1] if bounds[1] is not None else bounds[0])
     # Internship/graduate titles imply entry-level, but do not assert 0 years.
-    if re.search(r'\\b(?:intern|internship|graduate trainee|new grad|fresher|entry.level)\\b',
+    if re.search(r'\b(?:intern|internship|graduate trainee|new grad|fresher|entry.level)\b',
                  job['title'], re.I):
         return (1, 0, 0)
     return (2, 0, 0)
