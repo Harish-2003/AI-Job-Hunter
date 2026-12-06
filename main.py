@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
+from career_scraper import scrape_company
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT/'config.json').read_text())
@@ -220,6 +221,7 @@ def export_instagram_jobs(jobs, path=ROOT/'data/instagram_jobs.json'):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--career-pages',action='store_true',help='Check career pages now, even if not Sunday')
     args=p.parse_args()
     state=json.loads(STATE.read_text())
     candidates={}; active_jobs={}; failures=0; successes=0
@@ -238,6 +240,24 @@ def main():
             except Exception as e:
                 failures+=1; print('FAILED',provider,company,type(e).__name__,str(e))
             time.sleep(.5)
+    # Public career pages are checked weekly (Sunday UTC) or on demand.
+    weekly_scan = datetime.now(timezone.utc).weekday() == 6
+    if args.career_pages or weekly_scan:
+        for source in CONFIG.get('career_pages', []):
+            try:
+                rows = scrape_company(source)
+                print(f"career/{source['company']}: extracted {len(rows)} postings")
+                for job in rows:
+                    selected = select_job(job)
+                    if selected:
+                        active_jobs[job['id']] = selected
+                        if job['id'] not in state['jobs']:
+                            candidates[job['id']] = selected
+                successes += 1
+            except Exception as e:
+                failures += 1
+                print('FAILED career', source['company'], type(e).__name__, str(e))
+            time.sleep(1)
     if not successes: raise RuntimeError('All job boards failed')
     jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
     if not args.dry_run:
