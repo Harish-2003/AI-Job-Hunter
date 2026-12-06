@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from main import select_job, experience, normalize, format_job, send
+from main import select_job, experience, normalize, format_job, send, unique_companies_ordered, preferred_experience_year
 
 class Tests(unittest.TestCase):
     def job(self, **kw):
@@ -65,6 +65,47 @@ class Tests(unittest.TestCase):
         with patch.dict('os.environ', {'TELEGRAM_CHAT_ID': '12345'}), patch('main.telegram') as api:
             send('test',[[{'text':'View Job','url':'https://example.com'}]])
             self.assertEqual(api.call_args.args[1]['reply_markup']['inline_keyboard'],[[{'text':'View Job','url':'https://example.com'}]])
+    def test_sap_roles(self):
+        for title in ('SAP Consultant', 'SAP ABAP Developer', 'SAP FICO Consultant',
+                      'SAP Basis Engineer', 'ABAP Developer'):
+            with self.subTest(title=title):
+                self.assertIsNotNone(select_job(self.job(title=title)))
+
+    def test_ai_agent_roles(self):
+        for title in ('AI Agent Engineer', 'Agentic AI Developer', 'AI Agents Developer'):
+            with self.subTest(title=title):
+                self.assertIsNotNone(select_job(self.job(title=title)))
+
+    def test_one_company_per_digest(self):
+        jobs = [
+            self.job(id='a',company='Stripe',description='3 years experience'),
+            self.job(id='b',company='stripe',description='2 years experience'),
+            self.job(id='c',company='OpenAI',description='2 years experience'),
+        ]
+        selected = unique_companies_ordered(jobs, 30)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual([j['id'] for j in selected], ['c', 'b'])
+
+    def test_two_year_jobs_first(self):
+        jobs = [
+            self.job(id='five',company='Alpha',description='5 years experience'),
+            self.job(id='one',company='Beta',description='1 year experience'),
+            self.job(id='three',company='Gamma',description='3 years experience'),
+            self.job(id='two',company='Delta',description='2 years experience'),
+            self.job(id='range',company='Epsilon',description='1-3 years experience'),
+        ]
+        selected = unique_companies_ordered(jobs)
+        self.assertEqual([j['id'] for j in selected], ['two','range','three','five','one'])
+
+    def test_company_limit(self):
+        jobs = [self.job(id=str(i),company=f'Company{i}',description='2 years experience') for i in range(40)]
+        self.assertEqual(len(unique_companies_ordered(jobs, 30)), 30)
+
+    def test_config_has_sap(self):
+        from main import CONFIG
+        self.assertIn('SAP', CONFIG['skills'])
+        self.assertEqual(CONFIG['preferred_experience_years'], 2)
+
     def test_greenhouse(self):
         j=normalize('greenhouse','test',{'title':'Developer','location':{'name':'India'},'content':'&lt;p&gt;Python&lt;/p&gt;','absolute_url':'https://example.com/job'})
         self.assertIn('Python',j['description'])
