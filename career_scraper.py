@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
-USER_AGENT = "AI-Job-Hunter/1.0 (public career listings; weekly checks)"
+USER_AGENT = "AI-Job-Hunter/1.0 (public career listings; scheduled checks)"
 MAX_PAGES_PER_COMPANY = 12
 
 
