@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T10:01:52.734600+00:00",
+  "generated_at": "2026-12-09T13:57:46.712559+00:00",
   "career_pages": [
     {
       "source": "Wipro",
@@ -24,10 +24,36 @@
     },
     {
       "source": "Hyderabad Startups Map",
-      "extracted": 0,
-      "matching": 0,
+      "extracted": 106,
+      "matching": 40,
       "status": "checked",
-      "examples": []
+      "examples": [
+        {
+          "company": "SY",
+          "title": "Cloud Security Engineer",
+          "url": "https://ats.rippling.com/sync-labs/jobs/917cca7d-03ec-4316-8bb2-1d79c3b0fc9a"
+        },
+        {
+          "company": "HE",
+          "title": "Supply Chain Forward Deployed Engineer",
+          "url": "https://www.heizen.work/careers/supply-chain-forward-deployed-engineer"
+        },
+        {
+          "company": "HI",
+          "title": "Enterprise Account Executive - DACH Region",
+          "url": "https://www.highradius.com/about/careers-list/?gh_jid=7989999003"
+        },
+        {
+          "company": "PA",
+          "title": "Area Collection Manager - Manager - Lending Collections (Frontend)",
+          "url": "https://jobs.lever.co/paytm/cf8e7e47-2871-405f-8e19-aa95fa5e6996/apply"
+        },
+        {
+          "company": "KA",
+          "title": "Data Engineer",
+          "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000014496924"
+        }
+      ]
     },
     {
       "source": "Bangalore Startup Map",
