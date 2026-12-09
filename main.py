@@ -1,6 +1,6 @@
 import argparse, hashlib, html, json, os, re, time
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 from urllib.error import HTTPError, URLError
@@ -248,15 +248,29 @@ def send(text, buttons=None):
 def save(state):
     tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(state,indent=2)); tmp.replace(STATE)
 
-def export_instagram_jobs(jobs, path=ROOT/'data/instagram_jobs.json'):
-    """Publish only known fields from ATS results; never invent job details."""
-    prepared = []
-    for j in jobs[:CONFIG.get('max_instagram_jobs', 30)]:
-        prepared.append({key: j[key] for key in (
+def export_instagram_jobs(jobs, path=ROOT/'data/instagram_jobs.json', now=None):
+    """Retain each eligible listing for seven days from first discovery."""
+    now = now or datetime.now(timezone.utc)
+    previous = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    archive = {}
+    known = {}
+    for item in previous.get('jobs', []):
+        first = item.get('first_seen', previous.get('generated_at', now.isoformat()))
+        known[item['id']] = first
+        if now - datetime.fromisoformat(first) < timedelta(days=7):
+            archive[item['id']] = dict(item, first_seen=first)
+    # Tombstones prevent continuously listed roles from resetting their week.
+    known.update(previous.get('first_seen_by_id', {}))
+    for j in jobs:
+        first = known.setdefault(j['id'], now.isoformat())
+        if now - datetime.fromisoformat(first) >= timedelta(days=7):
+            continue
+        archive[j['id']] = {key: j[key] for key in (
             'id', 'company', 'title', 'location', 'url', 'experience', 'salary', 'skills'
-        )})
-    payload = {'generated_at': datetime.now(timezone.utc).isoformat(),
-               'source': 'AI-Job-Hunter', 'jobs': prepared}
+        )}
+        archive[j['id']]['first_seen'] = first
+    payload = {'generated_at': now.isoformat(), 'source': 'AI-Job-Hunter',
+               'jobs': list(archive.values()), 'first_seen_by_id': known}
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + chr(10), encoding='utf-8')
@@ -329,7 +343,7 @@ def main():
     if not successes: raise RuntimeError('All job boards failed')
     jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
     if not args.dry_run:
-        export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG.get('max_instagram_jobs', 30)))
+        export_instagram_jobs(unique_companies_ordered(active_jobs.values()))
     summary=f'Daily job hunt: {len(candidates)} unseen jobs from configured sources; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     delivery_failed = False
