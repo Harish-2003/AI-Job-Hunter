@@ -14,7 +14,7 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,10 +25,11 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Run hunter
+        id: hunter
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py
       - name: Persist state
-        if: success()
+        if: ${{ !cancelled() && (steps.hunter.outcome == 'success' || steps.hunter.outcome == 'failure') }}
         run: python persist_state.py

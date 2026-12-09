@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
+from urllib.error import HTTPError, URLError
 from career_scraper import scrape_company
 
 ROOT = Path(__file__).resolve().parent
@@ -210,9 +211,34 @@ def format_job(job):
             f"💰 Salary: {job['salary']}\nVerify details on the employer's page.")
 
 def telegram(method, payload):
-    token=os.environ['TELEGRAM_BOT_TOKEN']; result=request(f'https://api.telegram.org/bot{token}/{method}',payload)
-    if not result.get('ok'): raise RuntimeError('Telegram rejected request')
-    return result['result']
+    token = os.environ['TELEGRAM_BOT_TOKEN']
+    for attempt in range(4):
+        delay = 2 ** attempt
+        try:
+            result = request(f'https://api.telegram.org/bot{token}/{method}', payload)
+            if result.get('ok'):
+                return result['result']
+            if result.get('error_code') != 429:
+                raise RuntimeError('Telegram rejected request')
+            delay = max(delay, result.get('parameters', {}).get('retry_after', 0))
+        except HTTPError as exc:
+            if exc.code != 429 and not 500 <= exc.code < 600:
+                raise RuntimeError(f'Telegram HTTP {exc.code}') from None
+            if exc.code == 429:
+                try:
+                    delay = max(delay, json.load(exc).get('parameters', {}).get('retry_after', 0))
+                except (ValueError, OSError, TypeError):
+                    pass
+                try:
+                    delay = max(delay, int(exc.headers.get('Retry-After', 0)))
+                except (ValueError, TypeError, AttributeError):
+                    pass
+        except (URLError, TimeoutError, ConnectionError):
+            pass
+        if attempt == 3 or delay > 60:
+            raise RuntimeError('Telegram delivery retries exhausted') from None
+        time.sleep(delay)
+
 
 def send(text, buttons=None):
     payload={'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':text[:3900],'disable_web_page_preview':True}
@@ -306,14 +332,27 @@ def main():
         export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG.get('max_instagram_jobs', 30)))
     summary=f'Daily job hunt: {len(candidates)} unseen jobs from configured sources; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
-    if not args.dry_run: send(summary)
+    delivery_failed = False
+    if not args.dry_run:
+        try:
+            send(summary)
+        except RuntimeError:
+            print('Telegram summary delivery failed')
+            delivery_failed = True
     for j in jobs:
         msg=format_job(j)
         if args.dry_run: print(msg,j['url']); continue
-        send(msg,[[{'text':'View Job','url':j['url']}]])
+        try:
+            send(msg,[[{'text':'View Job','url':j['url']}]])
+        except RuntimeError:
+            print(f"Telegram delivery failed for {j['id']}; eligible for retry next run")
+            delivery_failed = True
+            continue
         state['jobs'][j['id']]={k:j[k] for k in ('title','company','url')}
         state['jobs'][j['id']]['status']='notified'
         save(state)
         time.sleep(3.2)
+    if delivery_failed:
+        raise RuntimeError('Some Telegram notifications failed; successful deliveries saved')
 
 if __name__=='__main__': main()
