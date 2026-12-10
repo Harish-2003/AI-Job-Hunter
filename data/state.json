@@ -1260,6 +1260,306 @@
       "company": "gitlab",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8930224002",
       "status": "notified"
+    },
+    "59e8bd9626f60311": {
+      "title": "Principal Software Engineer",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/7781674?gh_jid=7781674",
+      "status": "notified"
+    },
+    "8f52942d06247b88": {
+      "title": "Staff Software Engineer",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8450545?gh_jid=8450545",
+      "status": "notified"
+    },
+    "eb19408219ba94ef": {
+      "title": "Staff Software Engineer - Windows",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8007091?gh_jid=8007091",
+      "status": "notified"
+    },
+    "e7372a00521e14ed": {
+      "title": "Principal Software Engineer - macOS",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8007078?gh_jid=8007078",
+      "status": "notified"
+    },
+    "7185c98a5c0883ee": {
+      "title": "Staff Software Engineer - Advanced Threat Protection",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8242386?gh_jid=8242386",
+      "status": "notified"
+    },
+    "6a3cb1be23006acc": {
+      "title": " Senior Staff Software Development Engineer ",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5174334007",
+      "status": "notified"
+    },
+    "6069e8ca489942ca": {
+      "title": "Staff Full-Stack Engineer ",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/7471202?gh_jid=7471202",
+      "status": "notified"
+    },
+    "986d0eccb1592f8b": {
+      "title": "Staff Software Engineer, Security Engineering",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8325962?gh_jid=8325962",
+      "status": "notified"
+    },
+    "80fe779086d6068c": {
+      "title": "Staff Software Engineer - Backend, Identity Threat Protection",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/opportunity/8358096?gh_jid=8358096",
+      "status": "notified"
+    },
+    "d912ee9846955b3a": {
+      "title": "Staff Software Engineer - Ingestion",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002",
+      "status": "notified"
+    },
+    "6a13d15de6e0b74f": {
+      "title": "Senior Staff Software Development Engineer - Rust + Networking",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5210725007",
+      "status": "notified"
+    },
+    "e4a7c56a25fc9e66": {
+      "title": "Senior Staff Software Development Engineer- (Rust/C++/Go) + Networking",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5291922007",
+      "status": "notified"
+    },
+    "94bfd350aa6b012b": {
+      "title": "Sr. Staff Software Development Engineer",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5253927007",
+      "status": "notified"
+    },
+    "6dc4dd268191a286": {
+      "title": "Sr. Staff Software Development Engineer - Go + Networking",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5279075007",
+      "status": "notified"
+    },
+    "81719dc9e5f8be3e": {
+      "title": "Senior Staff Software Engineer- Networking",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002",
+      "status": "notified"
+    },
+    "b7b365fa7d9f7498": {
+      "title": "Sr.Staff Software Engineer- Network Platform",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002",
+      "status": "notified"
+    },
+    "0ecc01360b156a52": {
+      "title": "Staff Software Engineer- Databricks AI",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8926498002",
+      "status": "notified"
+    },
+    "573c190725889103": {
+      "title": "Senior Staff Software Development Engineer",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5267726007",
+      "status": "notified"
+    },
+    "2747af624bca29ab": {
+      "title": "Principal Software Development Engineer (Backend Dev - C/Linux)",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271579007",
+      "status": "notified"
+    },
+    "4dae0ce2d8d2e5bf": {
+      "title": "Sr Staff Software Engineer (Backend)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7630152002",
+      "status": "notified"
+    },
+    "0869fce25b827737": {
+      "title": "Senior Staff Software Engineer (Backend)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002",
+      "status": "notified"
+    },
+    "01c6b5dc1b5e89b1": {
+      "title": "Sr. Staff Software Development Engineer - Networking + Go",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5279060007",
+      "status": "notified"
+    },
+    "230635b171062406": {
+      "title": "Senior Staff Software Engineer (Backend)",
+      "company": "databricks",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7651326002",
+      "status": "notified"
+    },
+    "20e905e409ee045b": {
+      "title": "Staff AI Software Engineer",
+      "company": "entrata",
+      "url": "https://jobs.lever.co/entrata/456ae8ec-da30-40c9-a348-1d62a22876f2/apply",
+      "status": "notified"
+    },
+    "58ef16e491a57330": {
+      "title": "Sr. SDE - Platform",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/39718784-e43b-43b6-9fee-5a33975e7640/apply",
+      "status": "notified"
+    },
+    "bb970b5063fe5d5d": {
+      "title": "Engineering Manager II - Platform Backend",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/f7a500e3-5307-4162-ad84-a495e71a3383/apply",
+      "status": "notified"
+    },
+    "26be88574fa2a17d": {
+      "title": "Software Development Engineer III - Full Stack Development - Ads Manager Team",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/56fe71a5-243a-429c-95e4-1ea6bbb6ca50/apply",
+      "status": "notified"
+    },
+    "847362d9743d555b": {
+      "title": "Senior Web Developer",
+      "company": "HI",
+      "url": "https://www.highradius.com/about/careers-list/?gh_jid=8200225003",
+      "status": "notified"
+    },
+    "21e5ea7504a7307b": {
+      "title": "Senior Software Engineer (Full Stack) – Clinical Intelligence",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6163468004",
+      "status": "notified"
+    },
+    "4dc5d1e17c667b65": {
+      "title": "Senior SDE (Full Stack - Frontend Heavy ) (Special Projects)",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/b5070476-0bfd-45c8-b0f6-b7aad6d8e68e/apply",
+      "status": "notified"
+    },
+    "e869c5b329e07eba": {
+      "title": "Sr. SDE (Fullstack ) - Workflows",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/aa1ac843-c6a4-471f-8783-de8089e9d325/apply",
+      "status": "notified"
+    },
+    "f1b051108fe4a54a": {
+      "title": "Staff Engineer - Backend",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/0dcefcc6-3306-40d5-a8b2-3a227718e51c/apply",
+      "status": "notified"
+    },
+    "47aa814411c66e76": {
+      "title": "Software Development Engineer II - CRM",
+      "company": "gohighlevel",
+      "url": "https://jobs.lever.co/gohighlevel/92002249-671d-4d08-96b0-e87c1d6082cb/apply",
+      "status": "notified"
+    },
+    "b5609d0118d2c8d1": {
+      "title": "Software Engineer – Internal Platform",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6114473004",
+      "status": "notified"
+    },
+    "3d83e4a400b64996": {
+      "title": "Software Engineer - Backend Services",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6105750004",
+      "status": "notified"
+    },
+    "fb3267e8591c7de0": {
+      "title": "Lead Data Engineer - Databricks",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000020776176",
+      "status": "notified"
+    },
+    "82337c36d810a800": {
+      "title": "Data engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000022178968",
+      "status": "notified"
+    },
+    "a6b688415c21b6ee": {
+      "title": "Principal Software Engineer, Data Processing",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6206800004",
+      "status": "notified"
+    },
+    "b6f80cfdd7d8c40f": {
+      "title": "Software Development Engineer - IV",
+      "company": "HI",
+      "url": "https://www.highradius.com/about/careers-list/?gh_jid=7608435003",
+      "status": "notified"
+    },
+    "92a10095615ec255": {
+      "title": "Lead AI Engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000014667389",
+      "status": "notified"
+    },
+    "f76cf18b47898e82": {
+      "title": "Site Reliability Engineer",
+      "company": "HI",
+      "url": "https://www.highradius.com/about/careers-list/?gh_jid=7107816003",
+      "status": "notified"
+    },
+    "1828028863898fd3": {
+      "title": "Software Engineer (Full Stack) – Clinical Intelligence",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6015981004",
+      "status": "notified"
+    },
+    "e76220e0c647db9f": {
+      "title": "Software Engineer 3",
+      "company": "mongodb",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8415284",
+      "status": "notified"
+    },
+    "1226c39db5e6ba6c": {
+      "title": "Senior Software Engineer - AI",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6119397004",
+      "status": "notified"
+    },
+    "fbe6b7a401c0f1b4": {
+      "title": "Senior AI Engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000015484314",
+      "status": "notified"
+    },
+    "f49247b596a7ee18": {
+      "title": "Senior Frontend Engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000023111024",
+      "status": "notified"
+    },
+    "23cc78e710ad2f58": {
+      "title": "Senior AI Governance Java Engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000020494852",
+      "status": "notified"
+    },
+    "ac12ff1cd171f5d9": {
+      "title": "Machine Learning Engineer",
+      "company": "DE",
+      "url": "https://deccanaiauto.keka.com/careers/jobdetails/88517",
+      "status": "notified"
+    },
+    "e006af2889a8ddd8": {
+      "title": "Senior Software Engineer - Backend Services",
+      "company": "TR",
+      "url": "https://job-boards.greenhouse.io/truveta/jobs/6105752004",
+      "status": "notified"
+    },
+    "404a74a93c5ed08b": {
+      "title": "AI/ML Engineer",
+      "company": "KA",
+      "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000023111013",
+      "status": "notified"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:57:46.848792+00:00",
+  "generated_at": "2026-12-10T15:55:32.947664+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -4534,6 +4534,44 @@
         "Microservices"
       ],
       "first_seen": "2026-12-09T13:57:46.848792+00:00"
+    },
+    {
+      "id": "ffc99bb32a26e1d8",
+      "company": "okta",
+      "title": "Principal Data Platform Engineer",
+      "location": "Bengaluru",
+      "url": "https://www.okta.com/company/careers/opportunity/8469682?gh_jid=8469682",
+      "experience": "12+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Airflow",
+        "Machine Learning",
+        "AI Agents"
+      ],
+      "first_seen": "2026-12-10T15:55:32.947664+00:00"
+    },
+    {
+      "id": "e76220e0c647db9f",
+      "company": "mongodb",
+      "title": "Software Engineer 3",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8415284",
+      "experience": "3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "C#",
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "first_seen": "2026-12-10T15:55:32.947664+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -4801,6 +4839,8 @@
     "af55cf4298f8bef8": "2026-12-09T13:57:46.848792+00:00",
     "e006af2889a8ddd8": "2026-12-09T13:57:46.848792+00:00",
     "53d5b9c16d47c813": "2026-12-09T13:57:46.848792+00:00",
-    "e869c5b329e07eba": "2026-12-09T13:57:46.848792+00:00"
+    "e869c5b329e07eba": "2026-12-09T13:57:46.848792+00:00",
+    "ffc99bb32a26e1d8": "2026-12-10T15:55:32.947664+00:00",
+    "e76220e0c647db9f": "2026-12-10T15:55:32.947664+00:00"
   }
 }

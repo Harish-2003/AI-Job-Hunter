@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:57:46.712559+00:00",
+  "generated_at": "2026-12-10T15:55:32.720287+00:00",
   "career_pages": [
     {
       "source": "Wipro",
@@ -24,7 +24,7 @@
     },
     {
       "source": "Hyderabad Startups Map",
-      "extracted": 106,
+      "extracted": 108,
       "matching": 40,
       "status": "checked",
       "examples": [
@@ -44,14 +44,14 @@
           "url": "https://www.highradius.com/about/careers-list/?gh_jid=7989999003"
         },
         {
+          "company": "FR",
+          "title": "AI Deployment Strategist (India)",
+          "url": "https://jobs.ashbyhq.com/freehand/766c1d5d-832f-48b9-af7e-8f046f69e31a"
+        },
+        {
           "company": "PA",
           "title": "Area Collection Manager - Manager - Lending Collections (Frontend)",
           "url": "https://jobs.lever.co/paytm/cf8e7e47-2871-405f-8e19-aa95fa5e6996/apply"
-        },
-        {
-          "company": "KA",
-          "title": "Data Engineer",
-          "url": "https://kanerika.zohorecruit.com/jobs/Careers/705962000014496924"
         }
       ]
     },
