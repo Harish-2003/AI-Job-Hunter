@@ -2238,6 +2238,24 @@
       "company": "zscaler",
       "url": "https://job-boards.greenhouse.io/zscaler/jobs/5324364007",
       "status": "notified"
+    },
+    "6fa8067c739ed333": {
+      "title": "Staff Software Engineer - Infra & Database",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8022950",
+      "status": "notified"
+    },
+    "3af355f9cbebdeb5": {
+      "title": "Staff Software Engineer - Windows",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8487643",
+      "status": "notified"
+    },
+    "649610061a0de76e": {
+      "title": "Sr. Software Engineer ( AI, Python & AWS )",
+      "company": "entrata",
+      "url": "https://jobs.lever.co/entrata/8b579c9d-350e-4b46-b3bd-2c756d037985/apply",
+      "status": "notified"
     }
   }
 }

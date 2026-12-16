@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:51:11.651554+00:00",
+  "generated_at": "2026-12-16T12:50:02.834128+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -6591,6 +6591,57 @@
         "CI/CD"
       ],
       "first_seen": "2026-12-15T18:10:07.406665+00:00"
+    },
+    {
+      "id": "6fa8067c739ed333",
+      "company": "okta",
+      "title": "Staff Software Engineer - Infra & Database",
+      "location": "Bengaluru",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8022950",
+      "experience": "7+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Machine Learning"
+      ],
+      "first_seen": "2026-12-16T12:50:02.834128+00:00"
+    },
+    {
+      "id": "3af355f9cbebdeb5",
+      "company": "okta",
+      "title": "Staff Software Engineer - Windows",
+      "location": "Bengaluru",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8487643",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "C#",
+        "Linux",
+        "CI/CD",
+        "Machine Learning"
+      ],
+      "first_seen": "2026-12-16T12:50:02.834128+00:00"
+    },
+    {
+      "id": "649610061a0de76e",
+      "company": "entrata",
+      "title": "Sr. Software Engineer ( AI, Python & AWS )",
+      "location": "Pune, India",
+      "url": "https://jobs.lever.co/entrata/8b579c9d-350e-4b46-b3bd-2c756d037985/apply",
+      "experience": "Not specified",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "AWS",
+        "MCP",
+        "LLM"
+      ],
+      "first_seen": "2026-12-16T12:50:02.834128+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -6982,6 +7033,9 @@
     "aed9cd3776b6e2f4": "2026-12-07T10:01:52.946184+00:00",
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
-    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00"
+    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
+    "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
+    "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
+    "649610061a0de76e": "2026-12-16T12:50:02.834128+00:00"
   }
 }
