@@ -155,7 +155,7 @@ def daily_order_key(value, day):
     return hashlib.sha256(f'{day}:{value}'.encode('utf-8')).hexdigest()
 
 
-def unique_companies_ordered(jobs, limit=None, day=None):
+def unique_companies_ordered(jobs, limit=None, day=None, strict=False, check_link=None):
     """One per company first; then round-robin extras until limit.
 
     Pick one opening per company before filling remaining slots fairly.
@@ -182,10 +182,16 @@ def unique_companies_ordered(jobs, limit=None, day=None):
     if cap <= 0:
         return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
     for company in companies:
+        if check_link:
+            groups[company] = [j for j in groups[company] if check_link(j['url'])] if not strict else next(([j] for j in groups[company] if check_link(j['url'])), [])
+        if not groups[company]:
+            continue
         result.append(groups[company].pop(0))
         if len(result) >= cap:
             return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
 
+    if strict:
+        return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
     # Second pass fills remaining slots fairly, rather than letting a board
     # with many listings monopolize the entire digest.
     while len(result) < cap:
@@ -288,6 +294,13 @@ def export_scrape_report(sources, path=ROOT/'data/scrape_report.json'):
                     encoding='utf-8')
 
 
+def valid_application_link(url):
+    try:
+        with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=10) as response:
+            return 200 <= response.status < 300 and response.geturl().startswith('https://')
+    except (OSError, ValueError):
+        return False
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--dry-run',action='store_true')
@@ -341,9 +354,9 @@ def main():
         time.sleep(1)
     if not args.dry_run: export_scrape_report(career_report)
     if not successes: raise RuntimeError('All job boards failed')
-    jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'])
+    jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'], strict=True, check_link=valid_application_link)
     if not args.dry_run:
-        export_instagram_jobs(unique_companies_ordered(active_jobs.values()))
+        export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG['max_instagram_jobs'], strict=True, check_link=valid_application_link))
     summary=f'Daily job hunt: {len(candidates)} unseen jobs from configured sources; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     delivery_failed = False
