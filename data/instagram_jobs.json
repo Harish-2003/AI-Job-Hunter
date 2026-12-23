@@ -1,23 +1,7 @@
 {
-  "generated_at": "2026-12-22T07:53:42.621004+00:00",
+  "generated_at": "2026-12-23T07:45:39.883919+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
-    {
-      "id": "7ef158f7a02032b0",
-      "company": "zscaler",
-      "title": "Sr. Staff Software Development Engineer (C/C++/Linux/Networking)",
-      "location": "Bangalore, IND",
-      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5324364007",
-      "experience": "7+ years (mentioned)",
-      "salary": "Not disclosed",
-      "skills": [
-        "Python",
-        "C++",
-        "Linux",
-        "CI/CD"
-      ],
-      "first_seen": "2026-12-15T18:10:07.406665+00:00"
-    },
     {
       "id": "6fa8067c739ed333",
       "company": "okta",
@@ -81,19 +65,40 @@
         "Microservices"
       ],
       "first_seen": "2026-12-17T07:42:28.846752+00:00"
+    },
+    {
+      "id": "c8cea268dd8d12fc",
+      "company": "gitlab",
+      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8987961002",
+      "experience": "Not specified",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "GraphQL",
+        "REST",
+        "LangChain",
+        "LangGraph",
+        "LLM",
+        "AI Agents"
+      ],
+      "first_seen": "2026-12-23T07:45:39.883919+00:00"
     }
   ],
   "first_seen_by_id": {
-    "c7b981bfe4b89fd4": "2026-12-14T16:17:41.269833+00:00",
-    "be4bcc2bde9eed62": "2026-12-14T16:17:41.269833+00:00",
-    "d9c08966aaca4b5c": "2026-12-14T16:17:41.269833+00:00",
-    "21b52fdd8739be88": "2026-12-14T16:17:41.269833+00:00",
-    "2276087426c01932": "2026-12-14T16:17:41.269833+00:00",
     "7ef158f7a02032b0": "2026-12-15T18:10:07.406665+00:00",
     "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
     "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
     "649610061a0de76e": "2026-12-16T12:50:02.834128+00:00",
     "f31f8d20fcc3dde5": "2026-12-17T07:42:28.846752+00:00",
+    "c7b981bfe4b89fd4": "2026-12-14T16:17:41.269833+00:00",
+    "be4bcc2bde9eed62": "2026-12-14T16:17:41.269833+00:00",
+    "d9c08966aaca4b5c": "2026-12-14T16:17:41.269833+00:00",
+    "21b52fdd8739be88": "2026-12-14T16:17:41.269833+00:00",
+    "2276087426c01932": "2026-12-14T16:17:41.269833+00:00",
     "a362d89d5b2a8d60": "2026-12-12T16:01:07.663464+00:00",
     "e1a588d64216d3c8": "2026-12-12T16:01:07.663464+00:00",
     "67dbac13ff1e9df8": "2026-12-12T16:01:07.663464+00:00",
@@ -476,6 +481,7 @@
     "aed9cd3776b6e2f4": "2026-12-07T10:01:52.946184+00:00",
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
-    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00"
+    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
+    "c8cea268dd8d12fc": "2026-12-23T07:45:39.883919+00:00"
   }
 }

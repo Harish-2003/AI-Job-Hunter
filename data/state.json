@@ -2304,6 +2304,18 @@
       "company": "gitlab",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988161002",
       "status": "notified"
+    },
+    "058e42b7b85991bb": {
+      "title": "Senior Software Engineer",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505853",
+      "status": "notified"
+    },
+    "c8cea268dd8d12fc": {
+      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
+      "company": "gitlab",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8987961002",
+      "status": "notified"
     }
   }
 }
