@@ -2316,6 +2316,18 @@
       "company": "gitlab",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8987961002",
       "status": "notified"
+    },
+    "a8f3bfa9ce3e9c76": {
+      "title": "Staff Software Engineer, Security Engineering",
+      "company": "okta",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505874",
+      "status": "notified"
+    },
+    "a4bb9b47c203e270": {
+      "title": "Principal DevOps Engineer",
+      "company": "zscaler",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5298621007",
+      "status": "notified"
     }
   }
 }
