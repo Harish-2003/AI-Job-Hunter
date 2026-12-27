@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:44:02.183770+00:00",
+  "generated_at": "2026-12-27T07:42:33.296637+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -22,6 +22,26 @@
         "AI Agents"
       ],
       "first_seen": "2026-12-23T07:45:39.883919+00:00"
+    },
+    {
+      "id": "59245062f3e9d117",
+      "company": "gitlab",
+      "title": "Staff Software Engineer, AI Engineering: Agent Foundations",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988161002",
+      "experience": "Not specified",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "GraphQL",
+        "REST",
+        "LangChain",
+        "LangGraph",
+        "AI Agents"
+      ],
+      "first_seen": "2026-12-27T07:42:33.296637+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -418,6 +438,7 @@
     "aed9cd3776b6e2f4": "2026-12-07T10:01:52.946184+00:00",
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
-    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00"
+    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
+    "59245062f3e9d117": "2026-12-27T07:42:33.296637+00:00"
   }
 }
