@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:45:17.088245+00:00",
+  "generated_at": "2026-12-29T08:47:12.958609+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -42,6 +42,28 @@
         "AI Agents"
       ],
       "first_seen": "2026-12-27T07:42:33.296637+00:00"
+    },
+    {
+      "id": "ea0322c259e6deb4",
+      "company": "mongodb",
+      "title": "Software Engineer 3, Enterprise Advanced",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8358109",
+      "experience": "4+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "MongoDB",
+        "React",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "first_seen": "2026-12-29T08:47:12.958609+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -439,6 +461,7 @@
     "aed9cd3776b6e2f4": "2026-12-07T10:01:52.946184+00:00",
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
-    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00"
+    "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
+    "ea0322c259e6deb4": "2026-12-29T08:47:12.958609+00:00"
   }
 }
