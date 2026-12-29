@@ -37,15 +37,41 @@ class Tests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertIsNotNone(select_job(self.job(title=title,description='0-2 years experience')))
     def test_unrelated_roles_excluded(self):
-        for title in ('Engineering Manager', 'IT Support Technician', 'Sales Manager'):
+        for title in ('Sales Manager', 'IT Recruiter', 'Software Sales Executive', 'Marketing Manager', 'HR Manager'):
             with self.subTest(title=title):
                 self.assertIsNone(select_job(self.job(title=title,description='Python, 2 years experience')))
+    def test_broad_it_roles(self):
+        for title in ('IT Support Technician', 'Help Desk Analyst', 'Network Administrator',
+                      'Cybersecurity Analyst', 'Database Administrator', 'Data Analyst',
+                      'Business Analyst', 'UX Designer', 'Product Manager',
+                      'Scrum Master', 'Engineering Manager', 'Technical Writer',
+                      'ServiceNow Consultant', 'Systems Administrator', 'Technology Consultant'):
+            with self.subTest(title=title):
+                self.assertIsNotNone(select_job(self.job(title=title)))
+
+    def test_india_beyond_metros(self):
+        for location in ('Srikakulam', 'Dhanbad', 'Guwahati', 'Andhra Pradesh',
+                         'Srinagar', 'Mangaluru', 'Rourkela', 'IN'):
+            with self.subTest(location=location):
+                self.assertIsNotNone(select_job(self.job(location=location)))
+
+    def test_company_fallback_and_global_order(self):
+        jobs = [
+            self.job(id='a0',company='Capgemini',description='0 years experience',url='https://example.com/broken'),
+            self.job(id='a5',company='Capgemini India Job Search',description='5 years experience'),
+            self.job(id='b1',company='Other',description='1 year experience'),
+        ]
+        valid = lambda url: not url.endswith('/broken')
+        self.assertEqual([j['id'] for j in unique_companies_ordered(jobs, 1, check_link=valid)], ['b1'])
+        self.assertEqual([j['id'] for j in unique_companies_ordered(jobs, check_link=valid)], ['b1','a5'])
+        self.assertEqual(len(unique_companies_ordered(jobs)), 2)
+
     def test_max_daily_alerts(self):
         from main import CONFIG
         self.assertEqual(CONFIG['max_alerts'],50)
         self.assertEqual(CONFIG['max_instagram_jobs'],30)
-        self.assertEqual(CONFIG['max_experience_years'],6)
-        self.assertEqual(CONFIG['min_experience_years'],0)
+        self.assertNotIn('max_experience_years', CONFIG)
+        self.assertNotIn('min_experience_years', CONFIG)
     def test_intern_without_years_included(self):
         self.assertIsNotNone(select_job(self.job(title='Software Engineering Intern',description='Python')))
     def test_salary_not_filtered(self):
@@ -114,9 +140,9 @@ class Tests(unittest.TestCase):
             self.job(id='c',company='OpenAI',description='2 years experience'),
         ]
         selected = unique_companies_ordered(jobs, 30, day='2026-12-06')
-        self.assertEqual(len(selected), 3)
-        self.assertEqual({j['company'].casefold() for j in selected[:2]}, {'stripe', 'openai'})
-        self.assertEqual(set(j['id'] for j in selected), {'a', 'b', 'c'})
+        self.assertEqual(len(selected), 2)
+        self.assertEqual({j['company'].casefold() for j in selected}, {'stripe', 'openai'})
+        self.assertEqual(set(j['id'] for j in selected), {'b', 'c'})
 
     def test_jobs_sorted_ascending_by_experience(self):
         jobs = [
@@ -129,7 +155,7 @@ class Tests(unittest.TestCase):
         selected = unique_companies_ordered(jobs)
         self.assertEqual([j['id'] for j in selected], ['one','range','two','three','five'])
 
-    def test_fills_remaining_slots_with_repeat_companies(self):
+    def test_never_fills_remaining_slots_with_repeat_companies(self):
         jobs = [
             self.job(id='a1', company='Alpha', description='2 years experience'),
             self.job(id='a2', company='Alpha', description='3 years experience'),
@@ -138,9 +164,9 @@ class Tests(unittest.TestCase):
             self.job(id='b2', company='Beta', description='3 years experience'),
         ]
         chosen = unique_companies_ordered(jobs, limit=4, day='2026-12-06')
-        self.assertEqual(len(chosen), 4)
-        self.assertEqual({j['company'] for j in chosen[:2]}, {'Alpha','Beta'})
-        self.assertEqual(len({j['id'] for j in chosen}), 4)
+        self.assertEqual(len(chosen), 2)
+        self.assertEqual({j['company'] for j in chosen}, {'Alpha','Beta'})
+        self.assertEqual({j['id'] for j in chosen}, {'a1','b1'})
 
     def test_daily_randomization_is_stable_and_rotates(self):
         jobs = [self.job(id=str(i), company=f'Company {i}',
@@ -177,7 +203,8 @@ class Tests(unittest.TestCase):
             self.job(id='intern', company='InternCo', title='Software Engineering Intern', description='No requirement'),
         ]
         selected = unique_companies_ordered(jobs, day='2026-12-06')
-        self.assertEqual([j['id'] for j in selected], ['fresher', 'senior', 'intern', 'unknown'])
+        self.assertEqual(set(j['id'] for j in selected[:2]), {'fresher', 'intern'})
+        self.assertEqual([j['id'] for j in selected[2:]], ['senior', 'unknown'])
 
     def test_invalid_application_url_rejected(self):
         self.assertIsNone(select_job(self.job(url='http://example.com/job')))
@@ -193,8 +220,8 @@ class Tests(unittest.TestCase):
             self.job(id='beta5', company='Beta', description='5 years experience'),
         ]
         chosen = unique_companies_ordered(jobs, limit=3, day='2026-12-06')
-        self.assertEqual([j['id'] for j in chosen], ['alpha0','alpha1','beta5'])
-        self.assertEqual(len(set(j['company'] for j in chosen[:2])), 1)
+        self.assertEqual([j['id'] for j in chosen], ['alpha0','beta5'])
+        self.assertEqual(len(set(j['company'] for j in chosen)), 2)
         two = unique_companies_ordered(jobs, limit=2, day='2026-12-06')
         self.assertEqual({j['company'] for j in two}, {'Alpha','Beta'})
 
@@ -205,7 +232,7 @@ class Tests(unittest.TestCase):
     def test_config_has_sap(self):
         from main import CONFIG
         self.assertIn('SAP', CONFIG['skills'])
-        self.assertEqual(CONFIG['preferred_experience_years'], 2)
+        self.assertNotIn('preferred_experience_years', CONFIG)
 
     def test_greenhouse(self):
         j=normalize('greenhouse','test',{'title':'Developer','location':{'name':'India'},'content':'&lt;p&gt;Python&lt;/p&gt;','absolute_url':'https://example.com/job'})

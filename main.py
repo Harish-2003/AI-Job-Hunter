@@ -34,29 +34,66 @@ def fetch(provider, company):
     data=request(urls[provider]); rows=data if provider=='lever' else data['jobs']
     return [normalize(provider,company,j) for j in rows if j.get('isListed',True)]
 
-INDIA = re.compile(r'\b(india|bengaluru|bangalore|hyderabad|chennai|pune|mumbai|delhi|noida|gurgaon|gurugram|kolkata|kochi|ahmedabad|visakhapatnam|trivandrum|thiruvananthapuram|coimbatore|jaipur|indore|bhubaneswar|mysuru|mysore|chandigarh|lucknow|nagpur|vadodara|surat)\b',re.I)
-# Common software-development roles; not unrelated IT, management or analyst roles.
+# Recognize India, its states/UTs and common city-only ATS locations.
+INDIA = re.compile(
+    r'\b(?:india|andhra pradesh|arunachal pradesh|assam|bihar|chhattisgarh|goa|'
+    r'gujarat|haryana|himachal pradesh|jharkhand|karnataka|kerala|madhya pradesh|'
+    r'maharashtra|manipur|meghalaya|mizoram|nagaland|odisha|orissa|punjab|rajasthan|'
+    r'sikkim|tamil nadu|telangana|tripura|uttar pradesh|uttarakhand|west bengal|'
+    r'andaman(?: and nicobar)?|lakshadweep|ladakh|jammu(?: and kashmir)?|puducherry|pondicherry|'
+    r'dadra and nagar haveli|daman and diu|delhi|chandigarh|'
+    r'bengaluru|bangalore|hyderabad|chennai|pune|mumbai|bombay|noida|gurgaon|gurugram|'
+    r'kolkata|calcutta|kochi|cochin|ahmedabad|visakhapatnam|vizag|trivandrum|'
+    r'thiruvananthapuram|coimbatore|jaipur|indore|bhubaneswar|mysuru|mysore|lucknow|'
+    r'nagpur|vadodara|baroda|surat|mangaluru|mangalore|vijayawada|tirupati|guntur|'
+    r'rajahmundry|kakinada|srikakulam|warangal|madurai|salem|tiruchirappalli|trichy|'
+    r'vellore|hosur|nashik|aurangabad|chhatrapati sambhajinagar|thane|navi mumbai|'
+    r'faridabad|ghaziabad|greater noida|mohali|panchkula|dehradun|haridwar|'
+    r'kanpur|varanasi|prayagraj|agra|meerut|patna|ranchi|jamshedpur|dhanbad|'
+    r'raipur|bhilai|bhopal|gwalior|jabalpur|jodhpur|udaipur|kota|ajmer|'
+    r'rajkot|gandhinagar|bharuch|anand|guwahati|shillong|imphal|siliguri|'
+    r'durgapur|asansol|amritsar|ludhiana|jalandhar|srinagar|panaji|'
+    r'calicut|kozhikode|thrissur|kottayam|kollam|alappuzha|cuttack|rourkela)\b', re.I)
+# Broad IT occupational families, not a programming-language or skill whitelist.
 TECH = re.compile(
-    r'\b(?:software (?:development )?engineer|software developer|'
-    r'software engineering intern|sde(?:\s*[1-3i]+)?|'
-    r'java (?:developer|engineer|intern)|python (?:developer|engineer|intern)|'
-    r'backend|back.end|frontend|front.end|full.stack|full stack|'
-    r'web developer|web engineer|application developer|'
-    r'ai engineer|ai developer|ai intern|generative ai|genai|agentic ai|'
-    r'machine learning|ml engineer|mlops|'
-    r'data engineer|data scientist|'
-    r'devops engineer|cloud engineer|site reliability engineer|sre|'
-    r'qa engineer|quality assurance engineer|test engineer|'
-    r'automation tester|automation engineer|'
-    r'android developer|ios developer|mobile developer|'
-    r'react developer|angular developer|node\.?js developer|'
-    r'product engineer|platform engineer|'
-    r'graduate engineer trainee|ai agent(?:s| engineer| developer)?|'
-    r'autonomous ai|sap(?:\s+(?:abap|basis|fico|fi|co|mm|sd|hana|s/4hana|bw|bpc|consultant|developer|engineer|technical consultant|functional consultant))?|'
-    r'abap developer|abap consultant)\b', re.I
-)
-MIN_YEARS = CONFIG.get('min_experience_years', 0)
-MAX_YEARS = CONFIG.get('max_experience_years', 6)
+    r'\b(?:software|sde|sdet|developer|programmer|backend|back.end|frontend|front.end|'
+    r'full.stack|web (?:engineer|design|development|administrator)|application (?:engineer|'
+    r'support|analyst|architect|consultant)|mobile engineer|android|ios|'
+    r'ai|genai|generative ai|agentic|machine learning|mlops|ml engineer|'
+    r'data (?:engineer|scientist|analyst|architect|platform|warehouse|quality|governance|'
+    r'analytics|specialist|modeler|modeller|manager)|analytics (?:engineer|analyst|consultant)|'
+    r'business intelligence|bi (?:developer|analyst|engineer|consultant)|'
+    r'devops|devsecops|cloud|site reliability|sre|platform (?:engineer|architect|support)|'
+    r'qa|quality assurance|software test|test (?:engineer|analyst|lead|manager|automation)|'
+    r'automation (?:tester|engineer|developer|architect)|'
+    r'it|information technology|information systems|helpdesk|help desk|service desk|'
+    r'technical support|desktop support|production support|systems? (?:administrator|'
+    r'engineer|analyst|architect|support|specialist|consultant|integrator|manager)|sysadmin|'
+    r'network (?:engineer|administrator|architect|analyst|support|security|specialist|operations)|'
+    r'database|dba|cybersecurity|cyber security|information security|infosec|security (?:engineer|'
+    r'analyst|architect|consultant|operations|specialist)|soc analyst|penetration tester|'
+    r'identity and access|iam|incident (?:response|manager)|'
+    r'sap|abap|erp|crm|salesforce|servicenow|pega|oracle|workday|'
+    r'technical (?:consultant|analyst|specialist|architect|lead|program manager|project manager|product manager|writer)|'
+    r'solutions? (?:architect|engineer|consultant)|enterprise architect|'
+    r'engineering manager|head of engineering|chief technology officer|cto|'
+    r'digital (?:transformation|technology)|scrum master|agile coach|'
+    r'business analyst|product (?:manager|owner|designer|engineer|analyst)|'
+    r'ui|ux|user experience|interaction designer|'
+    r'graduate engineer trainee|computer vision|robotic process automation|rpa|'
+    r'infrastructure (?:engineer|architect|administrator|specialist|support)|'
+    r'embedded (?:engineer|systems)|firmware|release (?:engineer|manager)|'
+    r'technology (?:consultant|analyst|specialist|engineer|manager|lead)|'
+    r'implementation (?:engineer|consultant|specialist)|integration (?:engineer|architect|consultant))\b', re.I)
+# These aren't IT occupations simply because their titles mention IT or software.
+NON_IT = re.compile(
+    r'\b(?:sales|marketing|recruit(?:er|ment|ing)|human resources|hr|accountant|'
+    r'account executive|customer success|business development|legal|'
+    r'content marketing|financial analyst|finance manager|office administrator)\b', re.I)
+# Explicit IT-technical terms distinguish hybrid job titles from non-IT titles.
+TECH_OVERRIDE = re.compile(
+    r'\b(?:engineer|developer|architect|programmer|sysadmin|dba|sdet|sre|'
+    r'penetration tester|technical support)\b', re.I)
 
 def experience_bounds(title, description):
     """Extract a rough required experience interval; None if not specified."""
@@ -100,9 +137,9 @@ def is_india_location(location):
     """
     if not isinstance(location, str) or not location.strip():
         return False
-    if re.search(r'\b(?:india)\b', location, re.I):
+    if re.search(r'\b(?:india)\b', location, re.I) or location.strip() == 'IN':
         return True
-    if re.search(r'\b(?:united states|usa|u\.s\.a\.|united kingdom|uk|canada|australia|germany|france|singapore|uae|united arab emirates|netherlands)\b', location, re.I):
+    if re.search(r'\b(?:united states|usa|u\.s\.a\.|united kingdom|uk|canada|australia|germany|france|singapore|uae|united arab emirates|netherlands|pakistan|bangladesh|nepal|sri lanka|bhutan|afghanistan|china|japan|malaysia|indonesia)\b', location, re.I):
         return False
     return INDIA.search(location) is not None
 
@@ -112,7 +149,7 @@ def select_job(job):
     if not job.get('title') or not job.get('company'):
         return None
     # Technical roles in India only; years of experience remain unrestricted.
-    if not TECH.search(job['title']):
+    if not TECH.search(job['title']) or (NON_IT.search(job['title']) and not TECH_OVERRIDE.search(job['title'])):
         return None
     if not is_india_location(job.get('location')):
         return None
@@ -143,11 +180,11 @@ def preferred_experience_year(job):
     bounds = experience_bounds(job['title'], job.get('description') or '')
     if bounds is not None:
         return (0, bounds[0], bounds[1] if bounds[1] is not None else bounds[0])
-    # Internship/graduate titles imply entry-level, but do not assert 0 years.
+    # Internship/graduate titles rank at entry level, but do not assert 0 years.
     if re.search(r'\b(?:intern|internship|graduate trainee|new grad|fresher|entry.level)\b',
                  job['title'], re.I):
-        return (1, 0, 0)
-    return (2, 0, 0)
+        return (0, 0, 0)
+    return (1, 0, 0)
 
 
 def daily_order_key(value, day):
@@ -155,58 +192,33 @@ def daily_order_key(value, day):
     return hashlib.sha256(f'{day}:{value}'.encode('utf-8')).hexdigest()
 
 
-def unique_companies_ordered(jobs, limit=None, day=None, strict=False, check_link=None):
-    """One per company first; then round-robin extras until limit.
+def company_key(name):
+    key = re.sub(r'[^a-z0-9]+', '', name.casefold())
+    return {'capgeminiindiajobsearch': 'capgemini'}.get(key, key) or name.casefold().strip()
 
-    Pick one opening per company before filling remaining slots fairly.
-    Sort by stated minimum years ascending; rotate ties daily.
+
+def unique_companies_ordered(jobs, limit=None, day=None, check_link=None):
+    """Pick the lowest-experience valid unseen role per company, strictly.
+
+    Sort globally by experience first; rotate ties daily. Never fill spare
+    slots with repeat companies, even if fewer than the requested limit exist.
     """
     day = day or datetime.now(timezone.utc).date().isoformat()
-    groups = {}
-    for job in jobs:
-        company = ' '.join(job['company'].casefold().split())
-        groups.setdefault(company, []).append(job)
-    for company, openings in groups.items():
-        openings.sort(key=lambda j: (
-            preferred_experience_year(j),
-            daily_order_key(j['id'], day),
-        ))
-
-    # First pass guarantees a chance for every company with an eligible job.
-    companies = sorted(groups, key=lambda name: (
-        preferred_experience_year(groups[name][0]),
-        daily_order_key(name, day),
+    ordered = sorted(jobs, key=lambda j: (
+        preferred_experience_year(j), daily_order_key(j['id'], day),
     ))
-    result = []
-    cap = float('inf') if limit is None else limit
-    if cap <= 0:
-        return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
-    for company in companies:
-        if check_link:
-            groups[company] = [j for j in groups[company] if check_link(j['url'])] if not strict else next(([j] for j in groups[company] if check_link(j['url'])), [])
-        if not groups[company]:
-            continue
-        result.append(groups[company].pop(0))
-        if len(result) >= cap:
-            return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
-
-    if strict:
-        return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
-    # Second pass fills remaining slots fairly, rather than letting a board
-    # with many listings monopolize the entire digest.
-    while len(result) < cap:
-        available = [name for name in companies if groups[name]]
-        if not available:
+    result, companies = [], set()
+    for job in ordered:
+        if limit is not None and len(result) >= limit:
             break
-        available.sort(key=lambda name: (
-            preferred_experience_year(groups[name][0]),
-            daily_order_key(name, day),
-        ))
-        for company in available:
-            result.append(groups[company].pop(0))
-            if len(result) >= cap:
-                return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
-    return sorted(result, key=lambda j: (preferred_experience_year(j), daily_order_key(j['id'], day)))
+        company = company_key(job['company'])
+        if company in companies:
+            continue
+        if check_link and not check_link(job['url']):
+            continue
+        result.append(job)
+        companies.add(company)
+    return result
 
 
 def format_job(job):
@@ -354,9 +366,9 @@ def main():
         time.sleep(1)
     if not args.dry_run: export_scrape_report(career_report)
     if not successes: raise RuntimeError('All job boards failed')
-    jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'], strict=True, check_link=valid_application_link)
+    jobs=unique_companies_ordered(candidates.values(), CONFIG['max_alerts'], check_link=valid_application_link)
     if not args.dry_run:
-        export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG['max_instagram_jobs'], strict=True, check_link=valid_application_link))
+        export_instagram_jobs(unique_companies_ordered(active_jobs.values(), CONFIG['max_instagram_jobs'], check_link=valid_application_link))
     summary=f'Daily job hunt: {len(candidates)} unseen jobs from configured sources; showing {len(jobs)}. Boards OK: {successes}; failed: {failures}.'
     print(summary)
     delivery_failed = False
