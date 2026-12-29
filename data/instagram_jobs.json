@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:47:12.958609+00:00",
+  "generated_at": "2026-12-29T15:09:14.813905+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -64,11 +64,484 @@
         "Kubernetes"
       ],
       "first_seen": "2026-12-29T08:47:12.958609+00:00"
+    },
+    {
+      "id": "08f6dde8d4c27851",
+      "company": "instawork",
+      "title": "Hardware Intern — Robotics & AI",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://job-boards.greenhouse.io/instawork/jobs/4706444006",
+      "experience": "Internship / entry level (verify)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Spark"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "1a88512fdcac2283",
+      "company": "drivetrain",
+      "title": "Engineering Intern – Gen AI for FP&A Platform",
+      "location": "India",
+      "url": "https://jobs.lever.co/drivetrain/bc1c17bc-86ac-4f00-a1e3-0eb85aae4fdc/apply",
+      "experience": "Internship / entry level (verify)",
+      "salary": "Not disclosed",
+      "skills": [
+        "RAG",
+        "Agentic AI"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "0a0143cc17f0240f",
+      "company": "hevodata",
+      "title": "SDE I",
+      "location": "Bangalore, India",
+      "url": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a/apply",
+      "experience": "0–1 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "REST"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "cdb6c1e10fec0fe7",
+      "company": "gleanwork",
+      "title": "Software Engineer - Support Tools ",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/gleanwork/jobs/4536272005",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "CI/CD",
+        "REST",
+        "LLM",
+        "AI Agents",
+        "Agentic AI"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "d346901a75defeaf",
+      "company": "sumologic",
+      "title": "Senior Site Reliability Engineer - I",
+      "location": "Noida, Uttar Pradesh, India",
+      "url": "https://job-boards.greenhouse.io/sumologic/jobs/8288761",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Agentic AI"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "59a45dd9605da3e3",
+      "company": "stockx",
+      "title": "Engineering Manager",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/stockx/jobs/8980341002",
+      "experience": "10 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "SQL",
+        "AWS",
+        "REST",
+        "LLM"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "7acf63900c95abb2",
+      "company": "celonis",
+      "title": "Associate (AI) Solution Consultant ",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/celonis/jobs/7784391003?gh_jid=7784391003",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL",
+        "LangChain",
+        "RAG",
+        "LLM",
+        "PyTorch",
+        "SAP",
+        "AI Agents"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "48c91f36ff730847",
+      "company": "zscaler",
+      "title": "Senior Product Designer, Design System",
+      "location": "Bangalore, IND; Hyderabad, IND; Mohali, IND; Pune, IND",
+      "url": "https://job-boards.greenhouse.io/zscaler/jobs/5271542007",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "React"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "fad64bf36e7f8b68",
+      "company": "ethoslife",
+      "title": "Quality Assurance Associate",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8990190002",
+      "experience": "1–2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "0292ea35bff046ac",
+      "company": "mongodb",
+      "title": "Technical Staff Engineer - Salesforce",
+      "location": "Gurugram",
+      "url": "https://www.mongodb.com/careers/job/?gh_jid=8122748",
+      "experience": "9+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "CI/CD"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "8bfeb7014bfae0bb",
+      "company": "conga",
+      "title": "Associate Consultant, Technical Support",
+      "location": "India - Ahmedabad,Bangalore",
+      "url": "https://job-boards.greenhouse.io/conga/jobs/5307155007",
+      "experience": "2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "Angular",
+        "REST"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "f02ab6cca37637ef",
+      "company": "databricks",
+      "title": "Specialist Solutions Architect - AI/ML",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "LangChain",
+        "RAG"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "66482ff7ef363635",
+      "company": "twilio",
+      "title": "Technical Support Engineer 2",
+      "location": "Remote - India",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "React",
+        "Node.js"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "ea1125d33a759680",
+      "company": "truecaller",
+      "title": "Senior Data Scientist (Decisioning)",
+      "location": "Bengaluru",
+      "url": "https://job-boards.greenhouse.io/truecaller/jobs/8456210",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL",
+        "GCP",
+        "Airflow",
+        "PyTorch",
+        "TensorFlow",
+        "Machine Learning"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "235f38f708c60261",
+      "company": "uptimeai",
+      "title": "Implementation Engineer",
+      "location": "Bengaluru - Hybrid",
+      "url": "https://jobs.ashbyhq.com/uptimeai/2d02ff39-06e4-43d8-a6fe-1410d6ccc903/application",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "e36cb3e4289161c1",
+      "company": "scopely",
+      "title": "\tSoftware Engineer (Backend) - WWE Champions",
+      "location": "IN - Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/scopely/jobs/5501988008?gh_jid=5501988008",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Go",
+        "Redis",
+        "Django",
+        "AWS",
+        "Docker"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "b87bf80324483d66",
+      "company": "abacusinsights",
+      "title": "Senior Software Engineer",
+      "location": "India",
+      "url": "https://boards.greenhouse.io/abacusinsights/jobs/8967693002?gh_jid=8967693002",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD",
+        "Spark",
+        "Airflow",
+        "REST"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "c3bd92d787e76569",
+      "company": "fivetran",
+      "title": "Staff Software Engineer, Fusion Adapters",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "url": "https://www.fivetran.com/careers/job?gh_jid=7818250003",
+      "experience": "6+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "C++",
+        "Go",
+        "Rust",
+        "Spark",
+        "REST"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "7559ef28bda7737c",
+      "company": "oneTrust",
+      "title": "Senior Quality Engineer - SDET",
+      "location": "Bengaluru, India",
+      "url": "https://job-boards.greenhouse.io/onetrust/jobs/8405036",
+      "experience": "4+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "Redis",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "REST",
+        "Selenium"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "48a5a18345a1762d",
+      "company": "capco",
+      "title": "QA - ATP",
+      "location": "India - Bengaluru",
+      "url": "https://job-boards.greenhouse.io/capco/jobs/8401483",
+      "experience": "2 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "SQL",
+        "Azure",
+        "Selenium"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "12b555890da398e9",
+      "company": "deliveroo",
+      "title": "Senior Analytics Engineer",
+      "location": "Hyderabad, India",
+      "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8202502",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "c47d55c860b61bd1",
+      "company": "netgear",
+      "title": "QA Automation Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://jobs.ashbyhq.com/netgear/43f54f9e-60d3-4117-926f-8eab939c4fb2/application",
+      "experience": "2–4 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "REST",
+        "MCP",
+        "LLM",
+        "Playwright"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "0984a96c7a1ae3cd",
+      "company": "tide",
+      "title": "Senior Operations Analyst (Automation & AI)",
+      "location": "India, Hyderabad",
+      "url": "https://job-boards.greenhouse.io/tide/jobs/8236939003",
+      "experience": "2–4 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "bfdbd7cce9dcecc6",
+      "company": "paytm",
+      "title": "Data Analyst- Finance",
+      "location": "Bangalore, Karnataka",
+      "url": "https://jobs.lever.co/paytm/c6d3b167-4763-4710-921c-3c6c197742f8/apply",
+      "experience": "2–4 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "a5b1fea5a488e931",
+      "company": "ema",
+      "title": "Solutions Engineer",
+      "location": "India - Bengaluru",
+      "url": "https://jobs.ashbyhq.com/ema/5224df3c-9bef-406d-8b0c-381f2055c6c4/application",
+      "experience": "2–5 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Go",
+        "LLM",
+        "Agentic AI"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "d142822917f5b84f",
+      "company": "sarvam",
+      "title": "Embedded Data Scientist",
+      "location": "Delhi",
+      "url": "https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6/application",
+      "experience": "2–5 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "LLM",
+        "Machine Learning",
+        "NLP"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "c5488d80429cb1bf",
+      "company": "opengov",
+      "title": "IT Systems Engineer",
+      "location": "India | Pune",
+      "url": "https://jobs.ashbyhq.com/opengov/a6e286ff-80f3-4d7a-a351-f8932d0329f4/application",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "CI/CD",
+        "REST"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "4718e5bffe746e02",
+      "company": "commerceiq",
+      "title": "Software Development Engineer - III",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://job-boards.greenhouse.io/commerceiq/jobs/8045817003",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Spark",
+        "AI Agents"
+      ],
+      "first_seen": "2026-12-29T15:09:14.813905+00:00"
     }
   ],
   "first_seen_by_id": {
     "c8cea268dd8d12fc": "2026-12-23T07:45:39.883919+00:00",
     "59245062f3e9d117": "2026-12-27T07:42:33.296637+00:00",
+    "ea0322c259e6deb4": "2026-12-29T08:47:12.958609+00:00",
     "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
     "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
     "649610061a0de76e": "2026-12-16T12:50:02.834128+00:00",
@@ -462,6 +935,33 @@
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
     "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
-    "ea0322c259e6deb4": "2026-12-29T08:47:12.958609+00:00"
+    "08f6dde8d4c27851": "2026-12-29T15:09:14.813905+00:00",
+    "1a88512fdcac2283": "2026-12-29T15:09:14.813905+00:00",
+    "0a0143cc17f0240f": "2026-12-29T15:09:14.813905+00:00",
+    "cdb6c1e10fec0fe7": "2026-12-29T15:09:14.813905+00:00",
+    "d346901a75defeaf": "2026-12-29T15:09:14.813905+00:00",
+    "59a45dd9605da3e3": "2026-12-29T15:09:14.813905+00:00",
+    "7acf63900c95abb2": "2026-12-29T15:09:14.813905+00:00",
+    "48c91f36ff730847": "2026-12-29T15:09:14.813905+00:00",
+    "fad64bf36e7f8b68": "2026-12-29T15:09:14.813905+00:00",
+    "0292ea35bff046ac": "2026-12-29T15:09:14.813905+00:00",
+    "8bfeb7014bfae0bb": "2026-12-29T15:09:14.813905+00:00",
+    "f02ab6cca37637ef": "2026-12-29T15:09:14.813905+00:00",
+    "66482ff7ef363635": "2026-12-29T15:09:14.813905+00:00",
+    "ea1125d33a759680": "2026-12-29T15:09:14.813905+00:00",
+    "235f38f708c60261": "2026-12-29T15:09:14.813905+00:00",
+    "e36cb3e4289161c1": "2026-12-29T15:09:14.813905+00:00",
+    "b87bf80324483d66": "2026-12-29T15:09:14.813905+00:00",
+    "c3bd92d787e76569": "2026-12-29T15:09:14.813905+00:00",
+    "7559ef28bda7737c": "2026-12-29T15:09:14.813905+00:00",
+    "48a5a18345a1762d": "2026-12-29T15:09:14.813905+00:00",
+    "12b555890da398e9": "2026-12-29T15:09:14.813905+00:00",
+    "c47d55c860b61bd1": "2026-12-29T15:09:14.813905+00:00",
+    "0984a96c7a1ae3cd": "2026-12-29T15:09:14.813905+00:00",
+    "bfdbd7cce9dcecc6": "2026-12-29T15:09:14.813905+00:00",
+    "a5b1fea5a488e931": "2026-12-29T15:09:14.813905+00:00",
+    "d142822917f5b84f": "2026-12-29T15:09:14.813905+00:00",
+    "c5488d80429cb1bf": "2026-12-29T15:09:14.813905+00:00",
+    "4718e5bffe746e02": "2026-12-29T15:09:14.813905+00:00"
   }
 }
