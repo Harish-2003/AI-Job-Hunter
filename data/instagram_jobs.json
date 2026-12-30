@@ -1,28 +1,7 @@
 {
-  "generated_at": "2026-12-29T15:09:14.813905+00:00",
+  "generated_at": "2026-12-30T08:29:37.952297+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
-    {
-      "id": "c8cea268dd8d12fc",
-      "company": "gitlab",
-      "title": "Senior Software Engineer - AI Engineering: Agent Foundations",
-      "location": "Bangalore, India",
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8987961002",
-      "experience": "Not specified",
-      "salary": "Not disclosed",
-      "skills": [
-        "Python",
-        "JavaScript",
-        "Go",
-        "GraphQL",
-        "REST",
-        "LangChain",
-        "LangGraph",
-        "LLM",
-        "AI Agents"
-      ],
-      "first_seen": "2026-12-23T07:45:39.883919+00:00"
-    },
     {
       "id": "59245062f3e9d117",
       "company": "gitlab",
@@ -536,12 +515,155 @@
         "AI Agents"
       ],
       "first_seen": "2026-12-29T15:09:14.813905+00:00"
+    },
+    {
+      "id": "8a616fbc448f1330",
+      "company": "instawork",
+      "title": " IT Intern – Gadget & Tech Support Operations",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://job-boards.greenhouse.io/instawork/jobs/4646670006",
+      "experience": "Internship / entry level (verify)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Spark"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "7519088e1771009c",
+      "company": "databricks",
+      "title": "Specialist Solutions Architect - AI/ML",
+      "location": "Mumbai, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "LangChain",
+        "RAG"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "8f311d91ef9404c3",
+      "company": "truecaller",
+      "title": "Engineering Manager - Infrastructure",
+      "location": "Bangalore",
+      "url": "https://job-boards.greenhouse.io/truecaller/jobs/8258132",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Go",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Linux"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "208d33472c744c44",
+      "company": "fivetran",
+      "title": "Systems Engineer II, R&D Business Systems",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "url": "https://www.fivetran.com/careers/job?gh_jid=8201478003",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL",
+        "Terraform",
+        "Git",
+        "REST"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "80c66d6543216518",
+      "company": "oneTrust",
+      "title": "Staff SDET Engineer",
+      "location": "Bengaluru, India",
+      "url": "https://job-boards.greenhouse.io/onetrust/jobs/8405052",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Java",
+        "Redis",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "REST",
+        "Selenium"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "4afde55a5d0a6c3e",
+      "company": "gitlab",
+      "title": "Engineering Manager, SSCS: Supply Chain",
+      "location": "Bangalore, India; Remote, India; Remote, Israel; Remote, Poland; Remote, United Kingdom",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002",
+      "experience": "3 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "CI/CD"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
+    },
+    {
+      "id": "8abca83d479195e8",
+      "company": "signoz",
+      "title": " AI GTM Engineer",
+      "location": "India",
+      "url": "https://jobs.ashbyhq.com/SigNoz/f4273207-6f44-40cc-81b0-b1d8b288dc45/application",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "SQL",
+        "LLM"
+      ],
+      "first_seen": "2026-12-30T08:29:37.952297+00:00"
     }
   ],
   "first_seen_by_id": {
     "c8cea268dd8d12fc": "2026-12-23T07:45:39.883919+00:00",
     "59245062f3e9d117": "2026-12-27T07:42:33.296637+00:00",
     "ea0322c259e6deb4": "2026-12-29T08:47:12.958609+00:00",
+    "08f6dde8d4c27851": "2026-12-29T15:09:14.813905+00:00",
+    "1a88512fdcac2283": "2026-12-29T15:09:14.813905+00:00",
+    "0a0143cc17f0240f": "2026-12-29T15:09:14.813905+00:00",
+    "cdb6c1e10fec0fe7": "2026-12-29T15:09:14.813905+00:00",
+    "d346901a75defeaf": "2026-12-29T15:09:14.813905+00:00",
+    "59a45dd9605da3e3": "2026-12-29T15:09:14.813905+00:00",
+    "7acf63900c95abb2": "2026-12-29T15:09:14.813905+00:00",
+    "48c91f36ff730847": "2026-12-29T15:09:14.813905+00:00",
+    "fad64bf36e7f8b68": "2026-12-29T15:09:14.813905+00:00",
+    "0292ea35bff046ac": "2026-12-29T15:09:14.813905+00:00",
+    "8bfeb7014bfae0bb": "2026-12-29T15:09:14.813905+00:00",
+    "f02ab6cca37637ef": "2026-12-29T15:09:14.813905+00:00",
+    "66482ff7ef363635": "2026-12-29T15:09:14.813905+00:00",
+    "ea1125d33a759680": "2026-12-29T15:09:14.813905+00:00",
+    "235f38f708c60261": "2026-12-29T15:09:14.813905+00:00",
+    "e36cb3e4289161c1": "2026-12-29T15:09:14.813905+00:00",
+    "b87bf80324483d66": "2026-12-29T15:09:14.813905+00:00",
+    "c3bd92d787e76569": "2026-12-29T15:09:14.813905+00:00",
+    "7559ef28bda7737c": "2026-12-29T15:09:14.813905+00:00",
+    "48a5a18345a1762d": "2026-12-29T15:09:14.813905+00:00",
+    "12b555890da398e9": "2026-12-29T15:09:14.813905+00:00",
+    "c47d55c860b61bd1": "2026-12-29T15:09:14.813905+00:00",
+    "0984a96c7a1ae3cd": "2026-12-29T15:09:14.813905+00:00",
+    "bfdbd7cce9dcecc6": "2026-12-29T15:09:14.813905+00:00",
+    "a5b1fea5a488e931": "2026-12-29T15:09:14.813905+00:00",
+    "d142822917f5b84f": "2026-12-29T15:09:14.813905+00:00",
+    "c5488d80429cb1bf": "2026-12-29T15:09:14.813905+00:00",
+    "4718e5bffe746e02": "2026-12-29T15:09:14.813905+00:00",
     "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
     "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
     "649610061a0de76e": "2026-12-16T12:50:02.834128+00:00",
@@ -935,33 +1057,12 @@
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
     "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
-    "08f6dde8d4c27851": "2026-12-29T15:09:14.813905+00:00",
-    "1a88512fdcac2283": "2026-12-29T15:09:14.813905+00:00",
-    "0a0143cc17f0240f": "2026-12-29T15:09:14.813905+00:00",
-    "cdb6c1e10fec0fe7": "2026-12-29T15:09:14.813905+00:00",
-    "d346901a75defeaf": "2026-12-29T15:09:14.813905+00:00",
-    "59a45dd9605da3e3": "2026-12-29T15:09:14.813905+00:00",
-    "7acf63900c95abb2": "2026-12-29T15:09:14.813905+00:00",
-    "48c91f36ff730847": "2026-12-29T15:09:14.813905+00:00",
-    "fad64bf36e7f8b68": "2026-12-29T15:09:14.813905+00:00",
-    "0292ea35bff046ac": "2026-12-29T15:09:14.813905+00:00",
-    "8bfeb7014bfae0bb": "2026-12-29T15:09:14.813905+00:00",
-    "f02ab6cca37637ef": "2026-12-29T15:09:14.813905+00:00",
-    "66482ff7ef363635": "2026-12-29T15:09:14.813905+00:00",
-    "ea1125d33a759680": "2026-12-29T15:09:14.813905+00:00",
-    "235f38f708c60261": "2026-12-29T15:09:14.813905+00:00",
-    "e36cb3e4289161c1": "2026-12-29T15:09:14.813905+00:00",
-    "b87bf80324483d66": "2026-12-29T15:09:14.813905+00:00",
-    "c3bd92d787e76569": "2026-12-29T15:09:14.813905+00:00",
-    "7559ef28bda7737c": "2026-12-29T15:09:14.813905+00:00",
-    "48a5a18345a1762d": "2026-12-29T15:09:14.813905+00:00",
-    "12b555890da398e9": "2026-12-29T15:09:14.813905+00:00",
-    "c47d55c860b61bd1": "2026-12-29T15:09:14.813905+00:00",
-    "0984a96c7a1ae3cd": "2026-12-29T15:09:14.813905+00:00",
-    "bfdbd7cce9dcecc6": "2026-12-29T15:09:14.813905+00:00",
-    "a5b1fea5a488e931": "2026-12-29T15:09:14.813905+00:00",
-    "d142822917f5b84f": "2026-12-29T15:09:14.813905+00:00",
-    "c5488d80429cb1bf": "2026-12-29T15:09:14.813905+00:00",
-    "4718e5bffe746e02": "2026-12-29T15:09:14.813905+00:00"
+    "8a616fbc448f1330": "2026-12-30T08:29:37.952297+00:00",
+    "7519088e1771009c": "2026-12-30T08:29:37.952297+00:00",
+    "8f311d91ef9404c3": "2026-12-30T08:29:37.952297+00:00",
+    "208d33472c744c44": "2026-12-30T08:29:37.952297+00:00",
+    "80c66d6543216518": "2026-12-30T08:29:37.952297+00:00",
+    "4afde55a5d0a6c3e": "2026-12-30T08:29:37.952297+00:00",
+    "8abca83d479195e8": "2026-12-30T08:29:37.952297+00:00"
   }
 }
