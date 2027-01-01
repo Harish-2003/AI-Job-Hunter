@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:32:41.234857+00:00",
+  "generated_at": "2027-01-01T08:53:40.086774+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -691,6 +691,79 @@
       "salary": "Not disclosed",
       "skills": [],
       "first_seen": "2026-12-31T08:32:41.234857+00:00"
+    },
+    {
+      "id": "056c70f3bba8373b",
+      "company": "twilio",
+      "title": "Technical Support Engineer 2",
+      "location": "Remote - India",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
+      "experience": "2+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "React",
+        "Node.js"
+      ],
+      "first_seen": "2027-01-01T08:53:40.086774+00:00"
+    },
+    {
+      "id": "83fa139dac3e5bc8",
+      "company": "tide",
+      "title": "Salesforce Admin",
+      "location": "India, Delhi NCR",
+      "url": "https://job-boards.greenhouse.io/tide/jobs/7712994003",
+      "experience": "2–4 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "SQL"
+      ],
+      "first_seen": "2027-01-01T08:53:40.086774+00:00"
+    },
+    {
+      "id": "d3264a5088a11ba0",
+      "company": "sarvam",
+      "title": "Software Development Engineer 3, Data Infrastructure",
+      "location": "Bengaluru",
+      "url": "https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343/application",
+      "experience": "2–5 years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Go",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "LLM"
+      ],
+      "first_seen": "2027-01-01T08:53:40.086774+00:00"
+    },
+    {
+      "id": "e11405cc473a8bd4",
+      "company": "quince",
+      "title": "Engineering Manager (Data Engineering)",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://job-boards.greenhouse.io/quince/jobs/5428527008",
+      "experience": "8+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "REST"
+      ],
+      "first_seen": "2027-01-01T08:53:40.086774+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -731,6 +804,10 @@
     "80c66d6543216518": "2026-12-30T08:29:37.952297+00:00",
     "4afde55a5d0a6c3e": "2026-12-30T08:29:37.952297+00:00",
     "8abca83d479195e8": "2026-12-30T08:29:37.952297+00:00",
+    "c8831381c70248ee": "2026-12-31T08:32:41.234857+00:00",
+    "a06252669a3d8bef": "2026-12-31T08:32:41.234857+00:00",
+    "1a7c3d397ba23758": "2026-12-31T08:32:41.234857+00:00",
+    "370279ad868eb433": "2026-12-31T08:32:41.234857+00:00",
     "c8cea268dd8d12fc": "2026-12-23T07:45:39.883919+00:00",
     "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
     "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
@@ -1125,9 +1202,9 @@
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
     "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
-    "c8831381c70248ee": "2026-12-31T08:32:41.234857+00:00",
-    "a06252669a3d8bef": "2026-12-31T08:32:41.234857+00:00",
-    "1a7c3d397ba23758": "2026-12-31T08:32:41.234857+00:00",
-    "370279ad868eb433": "2026-12-31T08:32:41.234857+00:00"
+    "056c70f3bba8373b": "2027-01-01T08:53:40.086774+00:00",
+    "83fa139dac3e5bc8": "2027-01-01T08:53:40.086774+00:00",
+    "d3264a5088a11ba0": "2027-01-01T08:53:40.086774+00:00",
+    "e11405cc473a8bd4": "2027-01-01T08:53:40.086774+00:00"
   }
 }
