@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T08:53:40.086774+00:00",
+  "generated_at": "2027-01-02T08:19:55.245785+00:00",
   "source": "AI-Job-Hunter",
   "jobs": [
     {
@@ -764,6 +764,40 @@
         "REST"
       ],
       "first_seen": "2027-01-01T08:53:40.086774+00:00"
+    },
+    {
+      "id": "23f64a83bff4c159",
+      "company": "ttecdigital",
+      "title": "Principle Genesys Cloud CX Developer",
+      "location": "Hyderabad",
+      "url": "https://jobs.lever.co/ttecdigital/fe068873-979f-443b-8c90-877eed99e198/apply",
+      "experience": "3+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "JavaScript",
+        "SQL",
+        "REST"
+      ],
+      "first_seen": "2027-01-02T08:19:55.245785+00:00"
+    },
+    {
+      "id": "ba4b3baa2b5a39a3",
+      "company": "newrelic",
+      "title": "Senior Software Engineer - Networking",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/newrelic/jobs/5414835008",
+      "experience": "5+ years (mentioned)",
+      "salary": "Not disclosed",
+      "skills": [
+        "Python",
+        "Go",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD"
+      ],
+      "first_seen": "2027-01-02T08:19:55.245785+00:00"
     }
   ],
   "first_seen_by_id": {
@@ -808,6 +842,10 @@
     "a06252669a3d8bef": "2026-12-31T08:32:41.234857+00:00",
     "1a7c3d397ba23758": "2026-12-31T08:32:41.234857+00:00",
     "370279ad868eb433": "2026-12-31T08:32:41.234857+00:00",
+    "056c70f3bba8373b": "2027-01-01T08:53:40.086774+00:00",
+    "83fa139dac3e5bc8": "2027-01-01T08:53:40.086774+00:00",
+    "d3264a5088a11ba0": "2027-01-01T08:53:40.086774+00:00",
+    "e11405cc473a8bd4": "2027-01-01T08:53:40.086774+00:00",
     "c8cea268dd8d12fc": "2026-12-23T07:45:39.883919+00:00",
     "6fa8067c739ed333": "2026-12-16T12:50:02.834128+00:00",
     "3af355f9cbebdeb5": "2026-12-16T12:50:02.834128+00:00",
@@ -1202,9 +1240,7 @@
     "68ecbd94955d5bdf": "2026-12-07T10:01:52.946184+00:00",
     "7ae787ac85ddbf2a": "2026-12-07T10:01:52.946184+00:00",
     "b12a90605cabd2f8": "2026-12-07T10:01:52.946184+00:00",
-    "056c70f3bba8373b": "2027-01-01T08:53:40.086774+00:00",
-    "83fa139dac3e5bc8": "2027-01-01T08:53:40.086774+00:00",
-    "d3264a5088a11ba0": "2027-01-01T08:53:40.086774+00:00",
-    "e11405cc473a8bd4": "2027-01-01T08:53:40.086774+00:00"
+    "23f64a83bff4c159": "2027-01-02T08:19:55.245785+00:00",
+    "ba4b3baa2b5a39a3": "2027-01-02T08:19:55.245785+00:00"
   }
 }
